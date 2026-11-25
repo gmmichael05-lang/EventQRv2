@@ -4,7 +4,7 @@ import jakarta.persistence.MappedSuperclass;
 import java.time.Instant;
 
 @MappedSuperclass
-abstract class ScanRecord {
+public abstract class ScanRecord {
     private Long registrationId;
     private Long scannedBy;
     private Instant scannedAt;

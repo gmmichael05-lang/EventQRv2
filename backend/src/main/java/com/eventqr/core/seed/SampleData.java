@@ -2,7 +2,10 @@ package com.eventqr.core.seed;
 
 import com.eventqr.core.event.Event;
 import com.eventqr.core.event.EventRepository;
+import com.eventqr.core.registration.EventRegistration;
 import com.eventqr.core.registration.RegistrationService;
+import com.eventqr.core.scan.EntryTransaction;
+import com.eventqr.core.scan.EntryTransactionRepository;
 import com.eventqr.core.scan.PurposeType;
 import com.eventqr.core.scan.ScanPurpose;
 import com.eventqr.core.scan.ScanPurposeRepository;
@@ -29,17 +32,19 @@ public class SampleData {
     private final ScanPurposeRepository purposes;
     private final StaffAssignmentRepository staff;
     private final RegistrationService registrations;
+    private final EntryTransactionRepository entries;
     private final PasswordEncoder passwords;
     private final Clock clock;
 
     SampleData(UserAccountRepository users, EventRepository events, ScanPurposeRepository purposes,
-               StaffAssignmentRepository staff, RegistrationService registrations, PasswordEncoder passwords,
-               Clock clock) {
+               StaffAssignmentRepository staff, RegistrationService registrations,
+               EntryTransactionRepository entries, PasswordEncoder passwords, Clock clock) {
         this.users = users;
         this.events = events;
         this.purposes = purposes;
         this.staff = staff;
         this.registrations = registrations;
+        this.entries = entries;
         this.passwords = passwords;
         this.clock = clock;
     }
@@ -90,6 +95,14 @@ public class SampleData {
         purposes.save(new ScanPurpose(id, "Attendance", PurposeType.ATTENDANCE));
         purposes.save(new ScanPurpose(id, "Sponsor booth", PurposeType.VISIT));
         crew.forEach(c -> staff.save(new StaffAssignment(id, c.getUserId(), now)));
-        attendees.forEach(a -> registrations.create(a.getUserId(), id, now));
+        boolean past = endsAt.isBefore(now);
+        for (int i = 0; i < attendees.size(); i++) {
+            EventRegistration r = registrations.create(attendees.get(i).getUserId(), id, now);
+            // In the ended event everyone but the last person attended.
+            if (past && i < attendees.size() - 1) {
+                r.enter();
+                entries.save(new EntryTransaction(r.getRegistrationId(), crew.get(0).getUserId(), startsAt));
+            }
+        }
     }
 }

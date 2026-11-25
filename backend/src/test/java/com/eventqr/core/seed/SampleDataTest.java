@@ -33,6 +33,14 @@ class SampleDataTest extends IntegrationTest {
     }
 
     @Test
+    void theEndedEventHasPeopleWhoAttendedAndOneWhoDidNot() throws Exception {
+        sample.create(PASSWORD);
+        assertThat(count("select count(*) from eventqr.entry_transaction")).isEqualTo(5);
+        assertThat(count("select count(*) from eventqr.event_registration where current_event_status = 'ENTERED'"))
+                .isEqualTo(5);
+    }
+
+    @Test
     void refusesAWeakPassword() {
         assertThatThrownBy(() -> sample.create("short")).isInstanceOf(IllegalStateException.class);
     }

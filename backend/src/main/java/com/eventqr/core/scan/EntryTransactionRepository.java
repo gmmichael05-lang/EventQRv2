@@ -5,7 +5,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-interface EntryTransactionRepository extends JpaRepository<EntryTransaction, Long> {
+public interface EntryTransactionRepository extends JpaRepository<EntryTransaction, Long> {
     boolean existsByRegistrationId(Long registrationId);
 
     Optional<EntryTransaction> findByRegistrationId(Long registrationId);

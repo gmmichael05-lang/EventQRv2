@@ -9,7 +9,7 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "entry_transaction")
-class EntryTransaction extends ScanRecord {
+public class EntryTransaction extends ScanRecord {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long entryTransactionId;
@@ -17,7 +17,7 @@ class EntryTransaction extends ScanRecord {
     protected EntryTransaction() {
     }
 
-    EntryTransaction(Long registrationId, Long scannedBy, Instant scannedAt) {
+    public EntryTransaction(Long registrationId, Long scannedBy, Instant scannedAt) {
         super(registrationId, scannedBy, scannedAt);
     }
 }

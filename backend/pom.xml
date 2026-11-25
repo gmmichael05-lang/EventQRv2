@@ -13,6 +13,7 @@
     <version>0.1.0</version>
     <properties>
         <java.version>17</java.version>
+        <start-class>com.eventqr.EventQrApplication</start-class>
         <embedded-postgres.version>2.2.3</embedded-postgres.version>
         <embedded-postgres-binaries.version>17.10.0</embedded-postgres-binaries.version>
     </properties>
@@ -51,7 +52,6 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration><mainClass>com.eventqr.EventQrApplication</mainClass></configuration>
             </plugin>
         </plugins>
     </build>
