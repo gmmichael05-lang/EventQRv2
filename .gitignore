@@ -1,0 +1,22 @@
+# Source documents (kept locally, not in history)
+/*.pdf
+# Working notes
+.superpowers/
+# Secrets
+.env
+*.jks
+# Backend
+backend/target/
+backend/.localdb/
+backend/uploads/
+# Android
+mobile/.gradle/
+mobile/.kotlin/
+mobile/build/
+mobile/app/build/
+mobile/local.properties
+*.apk
+# Editors
+.idea/
+.vscode/
+*.iml
