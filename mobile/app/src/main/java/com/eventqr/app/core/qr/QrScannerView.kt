@@ -42,15 +42,23 @@ import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import java.util.concurrent.Executors
 
-/** Calls [onCode] on the main thread for each frame with a QR code; the caller ignores repeats. */
+/**
+ * Calls [onCode] on the main thread for each frame with a QR code; the caller ignores repeats.
+ * [asked] lives in the screen, so a refusal is not asked again after every scan.
+ */
 @Composable
-fun QrScannerView(onCode: (String) -> Unit, modifier: Modifier = Modifier) {
+fun QrScannerView(onCode: (String) -> Unit, asked: Boolean, onAsked: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var allowed by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
     }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed = it }
-    LaunchedEffect(Unit) { if (!allowed) ask.launch(Manifest.permission.CAMERA) }
+    LaunchedEffect(Unit) {
+        if (!allowed && !asked) {
+            onAsked()
+            ask.launch(Manifest.permission.CAMERA)
+        }
+    }
 
     if (allowed) {
         CameraPreview(onCode, modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp)))

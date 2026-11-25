@@ -26,6 +26,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import java.time.Instant
 import java.time.LocalDate
@@ -58,7 +60,10 @@ fun DateTimeField(label: String, value: Instant?, onChange: (Instant) -> Unit, m
                 indication = null,
                 onClickLabel = "Choose $label",
                 role = Role.Button,
-            ) { pickDate = true },
+            ) { pickDate = true }.semantics {
+                // The overlay hides the field from screen readers, so it speaks for the field.
+                contentDescription = listOfNotNull(label, value?.let { dateTimeText(it) } ?: "not set", error).joinToString(", ")
+            },
         )
     }
 

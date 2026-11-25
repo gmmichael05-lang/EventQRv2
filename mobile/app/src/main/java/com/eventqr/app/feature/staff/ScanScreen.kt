@@ -37,6 +37,7 @@ fun ScanScreen(vm: ScanViewModel, onBack: () -> Unit) {
     val purposes by vm.purposes.state.collectAsStateWithLifecycle()
     val ui by vm.uiState.collectAsStateWithLifecycle()
     var typed by rememberSaveable { mutableStateOf("") }
+    var askedForCamera by rememberSaveable { mutableStateOf(false) }
     AppScaffold("Scan Attendees", onBack) { padding ->
         LoadedPage(purposes, padding, vm.purposes::refresh) { list ->
             AppCard {
@@ -61,7 +62,7 @@ fun ScanScreen(vm: ScanViewModel, onBack: () -> Unit) {
                     vm.next()
                 })
             } else {
-                QrScannerView(vm::onCode)
+                QrScannerView(vm::onCode, askedForCamera, { askedForCamera = true })
                 if (ui.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                 AppCard {
                     AppTextField("Or type the code", typed, { typed = it })

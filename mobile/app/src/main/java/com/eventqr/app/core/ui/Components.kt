@@ -50,6 +50,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -122,8 +124,13 @@ fun Page(padding: PaddingValues, content: @Composable ColumnScope.() -> Unit) = 
 @Composable
 fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false, icon: ImageVector? = null) {
     val active = enabled && !busy
+    val focus = LocalFocusManager.current
     Surface(
-        onClick = onClick,
+        // Closing the keyboard keeps field errors and results in view.
+        onClick = {
+            focus.clearFocus()
+            onClick()
+        },
         enabled = active,
         modifier = modifier.fillMaxWidth().heightIn(min = 50.dp),
         shape = RoundedCornerShape(12.dp),
@@ -173,7 +180,7 @@ fun AppCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, conten
     val card = CardDefaults.cardColors(containerColor = Color.White)
     val border = BorderStroke(1.dp, Eq.Border)
     val body: @Composable ColumnScope.() -> Unit = {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
     }
     if (onClick == null) {
         Card(modifier.fillMaxWidth(), shape, card, border = border, content = body)
@@ -256,9 +263,28 @@ fun AppTextField(
     onDone: KeyboardActions = KeyboardActions.Default,
 ) {
     var shown by rememberSaveable { mutableStateOf(false) }
+    // View models answer a frame later. Typing into their value directly can lose characters, so the
+    // field keeps its own text and only takes a value it did not send.
+    var typed by remember { mutableStateOf(value) }
+    val sent = remember { ArrayDeque<String>() }
+    LaunchedEffect(value) {
+        val known = sent.lastIndexOf(value)
+        if (known >= 0) {
+            repeat(known + 1) { sent.removeFirst() }
+        } else if (value != typed) {
+            typed = value
+            sent.clear()
+        }
+    }
     OutlinedTextField(
-        value = value,
-        onValueChange = onChange,
+        value = typed,
+        onValueChange = {
+            if (it != typed) {
+                typed = it
+                sent.addLast(it)
+                onChange(it)
+            }
+        },
         modifier = modifier.fillMaxWidth(),
         label = { Text(label) },
         isError = error != null,

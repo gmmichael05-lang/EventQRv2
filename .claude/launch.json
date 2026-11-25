@@ -5,7 +5,8 @@
       "name": "backend-local",
       "runtimeExecutable": "powershell",
       "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/run-local.ps1"],
-      "port": 8080
+      "port": 8080,
+      "autoPort": false
     }
   ]
 }
