@@ -7,7 +7,6 @@
 *.jks
 # Backend
 backend/target/
-backend/.localdb/
 backend/uploads/
 # Android
 mobile/.gradle/

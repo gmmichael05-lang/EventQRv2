@@ -1,0 +1,39 @@
+package com.eventqr.core.seed;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.eventqr.support.IntegrationTest;
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+
+class SampleDataTest extends IntegrationTest {
+    @Autowired
+    SampleData sample;
+
+    @Test
+    void makesOneEventInEachPhaseAndIsSafeToRepeat() throws Exception {
+        sample.create(PASSWORD);
+        sample.create(PASSWORD);
+        List<String> phases = new ArrayList<>();
+        read(get("/events", "organizer@eventqr.test")).forEach(e -> phases.add(e.get("phase").asText()));
+        assertThat(phases).containsExactlyInAnyOrder("UPCOMING", "RUNNING", "ENDED");
+        assertThat(count("select count(*) from eventqr.user_account")).isEqualTo(10);
+    }
+
+    @Test
+    void staffAndAttendeesCanSignIn() throws Exception {
+        sample.create(PASSWORD);
+        get("/events", "maria@eventqr.test").andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(3));
+        get("/me/registrations", "john@eventqr.test").andExpect(jsonPath("$.length()").value(3));
+    }
+
+    @Test
+    void refusesAWeakPassword() {
+        assertThatThrownBy(() -> sample.create("short")).isInstanceOf(IllegalStateException.class);
+    }
+}
