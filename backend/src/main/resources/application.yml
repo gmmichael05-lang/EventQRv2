@@ -1,0 +1,32 @@
+spring:
+  application.name: eventqr
+  config.import: "optional:file:.env[.properties]"
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 1
+      max-lifetime: 300000
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties:
+      hibernate.default_schema: eventqr
+      hibernate.jdbc.time_zone: UTC
+      hibernate.default_batch_fetch_size: 100
+  flyway:
+    schemas: eventqr
+    default-schema: eventqr
+  servlet.multipart:
+    max-file-size: 10MB
+    max-request-size: 11MB
+server:
+  error.include-message: never
+  shutdown: graceful
+eventqr:
+  jwt:
+    secret: ${JWT_SECRET}
+    ttl: PT8H
+  seed.enabled: false
