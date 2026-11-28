@@ -54,8 +54,10 @@ public abstract class IntegrationTest {
                 where table_schema = 'eventqr' and table_type = 'BASE TABLE'
                   and table_name not in ('flyway_schema_history', 'questionnaire_item')""", String.class);
         if (!tables.isEmpty()) {
-            jdbc.execute("truncate " + String.join(", ", tables.stream().map(t -> "eventqr." + t).toList())
-                    + " cascade");
+            // The pause log rejects truncate; replica mode skips that trigger for test cleanup only.
+            jdbc.execute("set session_replication_role = replica; truncate "
+                    + String.join(", ", tables.stream().map(t -> "eventqr." + t).toList())
+                    + " cascade; set session_replication_role = origin");
         }
     }
 
