@@ -229,7 +229,7 @@ fun EligibilityScreen(vm: EligibilityViewModel, onBack: () -> Unit) {
                         Text(a.attendeeName, Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
                         TypeChip(a.certificateType)
                     }
-                    Text("Progress ${a.progressPct}% · Graded score ${a.gradedScorePct?.let { "$it%" } ?: "none"}", color = Eq.Muted)
+                    Text("Progress ${a.progressPct}%" + (a.gradedScorePct?.let { " · Graded score $it%" } ?: ""), color = Eq.Muted)
                     if (a.pausedNotResumed) IconLine(Icons.Outlined.Pause, "Paused and not resumed. Progress is counted as of the pause.", Color(0xFF9A3412))
                     Text(a.ruleApplied, color = Eq.Muted, style = MaterialTheme.typography.bodySmall)
                     when (a.sendStatus) {

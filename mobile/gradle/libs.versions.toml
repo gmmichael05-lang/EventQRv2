@@ -13,6 +13,7 @@ camerax = "1.4.2"
 mlkit = "17.3.0"
 zxing = "3.5.3"
 junit = "4.13.2"
+robolectric = "4.14.1"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
@@ -38,6 +39,9 @@ camera-view = { module = "androidx.camera:camera-view", version.ref = "camerax" 
 mlkit-barcode = { module = "com.google.mlkit:barcode-scanning", version.ref = "mlkit" }
 zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+compose-ui-test = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

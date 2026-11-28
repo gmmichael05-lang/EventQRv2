@@ -1,5 +1,7 @@
 package com.eventqr.app.feature.attendee
 
+import com.eventqr.app.core.network.CertificateDto
+import com.eventqr.app.core.network.ApiResult
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,8 +36,8 @@ import com.eventqr.app.core.ui.StatusChip
 import com.eventqr.app.core.ui.Tone
 import com.eventqr.app.core.ui.dateText
 
-class CertificateViewModel(api: ApiService, registrationId: Long) : ViewModel() {
-    val certificate = Loader(viewModelScope) { apiCall { api.certificate(registrationId) } }
+class CertificateViewModel(load: suspend () -> ApiResult<CertificateDto>) : ViewModel() {
+    val certificate = Loader(viewModelScope, load)
 
     init {
         certificate.refresh()

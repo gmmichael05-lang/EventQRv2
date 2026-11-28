@@ -1,5 +1,7 @@
 package com.eventqr.app.navigation
 
+import com.eventqr.app.feature.events.EventDetails
+import com.eventqr.app.core.network.Role
 import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -143,7 +145,7 @@ private fun SignedIn(nav: NavHostController, container: AppContainer, user: User
     NavHost(nav, "events") {
         composable("events") {
             EventListScreen(
-                vm { EventListViewModel(api) }, user,
+                vm { EventListViewModel { apiCall { api.events() } } }, user,
                 onEvent = { nav.navigate("event/$it") },
                 onCreate = { nav.navigate("event-form") },
                 onProfile = { nav.navigate("profile") },
@@ -153,7 +155,21 @@ private fun SignedIn(nav: NavHostController, container: AppContainer, user: User
         composable("event/{id}", idArg) { entry ->
             val id = entry.id()
             EventDetailsScreen(
-                vm { EventDetailsViewModel(api, ext, user, id) }, user,
+                vm {
+                    EventDetailsViewModel(
+                        load = {
+                            apiCall {
+                                val event = api.event(id)
+                                EventDetails(
+                                    event,
+                                    milestones = if (user.role == Role.ORGANIZER && event.organizerId == user.userId) ext.milestoneSettings(id) else null,
+                                    marshal = user.role == Role.STAFF && ext.marshalEvents().any { it.eventId == id },
+                                )
+                            }
+                        },
+                        register = { apiCall { api.register(id) } },
+                    )
+                }, user,
                 EventLinks(
                     edit = { nav.navigate("event-form/$id") },
                     staff = { nav.navigate("staff/$id") },
@@ -189,13 +205,13 @@ private fun SignedIn(nav: NavHostController, container: AppContainer, user: User
         }
         composable("staff/{id}", idArg) { entry -> StaffScreen(vm { staffViewModel(api, entry.id()) }, back) }
         composable("purposes/{id}", idArg) { entry -> ScanPurposesScreen(vm { purposesViewModel(api, entry.id()) }, back) }
-        composable("registrations/{id}", idArg) { entry -> RegistrationsScreen(vm { RegistrationsViewModel(api, entry.id()) }, back) }
+        composable("registrations/{id}", idArg) { entry -> RegistrationsScreen(vm { val id = entry.id(); RegistrationsViewModel { apiCall { api.registrations(id) } } }, back) }
         composable("scan/{id}", idArg) { entry ->
             val id = entry.id()
             ScanScreen(vm { ScanViewModel({ apiCall { api.purposes(id) } }) { apiCall { api.scan(id, it) } } }, back)
         }
-        composable("qr/{id}", idArg) { entry -> QrCredentialScreen(vm { QrCredentialViewModel(api, entry.id()) }, back) }
-        composable("certificate/{id}", idArg) { entry -> CertificateScreen(vm { CertificateViewModel(api, entry.id()) }, back) }
+        composable("qr/{id}", idArg) { entry -> QrCredentialScreen(vm { val id = entry.id(); QrCredentialViewModel { apiCall { api.qr(id) } } }, back) }
+        composable("certificate/{id}", idArg) { entry -> CertificateScreen(vm { val id = entry.id(); CertificateViewModel { apiCall { api.certificate(id) } } }, back) }
 
         // ---- Module 1: organizer setup
         composable("milestone-settings/{id}", idArg) { entry ->

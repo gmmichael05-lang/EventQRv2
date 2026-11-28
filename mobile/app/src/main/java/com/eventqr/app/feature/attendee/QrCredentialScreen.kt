@@ -1,5 +1,7 @@
 package com.eventqr.app.feature.attendee
 
+import com.eventqr.app.core.network.QrDto
+import com.eventqr.app.core.network.ApiResult
 import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -47,8 +49,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class QrCredentialViewModel(api: ApiService, registrationId: Long) : ViewModel() {
-    val qr = Loader(viewModelScope) { apiCall { api.qr(registrationId) } }
+class QrCredentialViewModel(load: suspend () -> ApiResult<QrDto>) : ViewModel() {
+    val qr = Loader(viewModelScope, load)
 
     init {
         qr.refresh()

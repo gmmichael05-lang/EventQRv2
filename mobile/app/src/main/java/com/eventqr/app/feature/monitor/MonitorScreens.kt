@@ -1,5 +1,6 @@
 package com.eventqr.app.feature.monitor
 
+import com.eventqr.app.core.ui.plural
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -144,7 +145,7 @@ fun DashboardScreen(vm: DashboardViewModel, eventId: Long, onAttendee: (Long, St
     }) { padding ->
         LoadedPage(state, padding, vm.dashboard::refresh) { d ->
             val s = d.summary
-            Text("${d.eventName} · ${s.attendees} attendees", color = Eq.Muted)
+            Text("${d.eventName} · ${plural(s.attendees, "attendee")}", color = Eq.Muted)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 StatTile("${s.active}", "Active", Modifier.weight(1f))
                 StatTile("${s.paused}", "Paused", Modifier.weight(1f))
@@ -210,7 +211,7 @@ fun TimelineScreen(vm: TimelineViewModel, attendeeName: String, onBack: () -> Un
     AppScaffold("Attendee Timeline", onBack) { padding ->
         LoadedPage(state, padding, vm.items::refresh) { items ->
             Text(attendeeName, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Text("${items.size} events", color = Eq.Muted)
+            Text(plural(items.size, "event"), color = Eq.Muted)
             if (items.isEmpty()) EmptyState("Nothing recorded yet.")
             items.forEach { i ->
                 AppCard {

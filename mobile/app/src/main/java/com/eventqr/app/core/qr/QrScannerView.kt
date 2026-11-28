@@ -1,5 +1,10 @@
 package com.eventqr.app.core.qr
 
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.background
+import androidx.compose.ui.platform.LocalInspectionMode
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -48,6 +53,14 @@ import java.util.concurrent.Executors
  */
 @Composable
 fun QrScannerView(onCode: (String) -> Unit, asked: Boolean, onAsked: () -> Unit, modifier: Modifier = Modifier) {
+    // Android Studio previews have no camera: show where it goes instead.
+    if (LocalInspectionMode.current) {
+        Box(
+            modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(14.dp)).background(Color(0xFF1F2937)),
+            contentAlignment = Alignment.Center,
+        ) { Text("Camera", color = Color.White) }
+        return
+    }
     val context = LocalContext.current
     var allowed by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)

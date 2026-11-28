@@ -1,5 +1,6 @@
 package com.eventqr.app.feature.evaluation
 
+import com.eventqr.app.core.ui.plural
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -336,7 +337,7 @@ fun QuestionnaireResultsScreen(vm: QuestionnaireResultsViewModel, eventEnded: Bo
             listOf("ORGANIZER" to "Organizers", "MARSHAL" to "Marshals", "ATTENDEE" to "Attendees").forEach { (key, label) ->
                 val g: GroupMeans = d.groups[key] ?: return@forEach
                 AppCard {
-                    Row { Text(label, Modifier.weight(1f), fontWeight = FontWeight.SemiBold); Text("${g.responses} responses", color = Eq.Muted) }
+                    Row { Text(label, Modifier.weight(1f), fontWeight = FontWeight.SemiBold); Text(plural(g.responses, "response"), color = Eq.Muted) }
                     GroupLine("Usefulness", g.usefulness, g.usefulnessMet)
                     GroupLine("Ease of use", g.easeOfUse, g.easeOfUseMet)
                 }

@@ -47,20 +47,11 @@ import com.eventqr.app.core.ui.SectionTitle
 /** Event plus what the signed-in role needs to build its menu. */
 data class EventDetails(val event: EventDto, val milestones: SettingDto? = null, val marshal: Boolean = false)
 
-class EventDetailsViewModel(private val api: ApiService, private val ext: ExtensionApi, private val user: UserDto, private val eventId: Long) : ViewModel() {
-    val details = Loader(viewModelScope) {
-        apiCall {
-            val event = api.event(eventId)
-            EventDetails(
-                event,
-                milestones = if (user.role == Role.ORGANIZER && event.organizerId == user.userId) ext.milestoneSettings(eventId) else null,
-                marshal = user.role == Role.STAFF && ext.marshalEvents().any { it.eventId == eventId },
-            )
-        }
-    }
+class EventDetailsViewModel(load: suspend () -> ApiResult<EventDetails>, private val register: suspend () -> ApiResult<*>) : ViewModel() {
+    val details = Loader(viewModelScope, load)
     val action = ActionRunner(viewModelScope)
 
-    fun register() = action.run({ apiCall { api.register(eventId) } }) { details.refresh() }
+    fun register() = action.run({ register.invoke() }) { details.refresh() }
 }
 
 /** Every place Event Details can lead to. */

@@ -151,3 +151,6 @@ fun ExportDialog(title: String, description: String, onExport: (String) -> Unit,
         dismissButton = { TextButton(onDismiss) { Text("Cancel") } },
     )
 }
+
+/** "1 response", "3 responses". */
+fun plural(count: Number, word: String): String = "$count ${if (count.toLong() == 1L) word else word + "s"}"

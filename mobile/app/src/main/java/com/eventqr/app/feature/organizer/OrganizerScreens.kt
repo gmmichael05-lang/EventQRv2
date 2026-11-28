@@ -1,5 +1,6 @@
 package com.eventqr.app.feature.organizer
 
+import com.eventqr.app.core.network.AttendeeDto
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -197,8 +198,8 @@ fun ScanPurposesScreen(vm: AddListViewModel<List<com.eventqr.app.core.network.Sc
     }
 }
 
-class RegistrationsViewModel(api: ApiService, eventId: Long) : ViewModel() {
-    val list = Loader(viewModelScope) { apiCall { api.registrations(eventId) } }
+class RegistrationsViewModel(load: suspend () -> ApiResult<List<AttendeeDto>>) : ViewModel() {
+    val list = Loader(viewModelScope, load)
 
     init {
         list.refresh()

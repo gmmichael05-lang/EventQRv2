@@ -47,8 +47,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class EventListViewModel(api: ApiService) : ViewModel() {
-    val events = Loader(viewModelScope) { apiCall { api.events() } }
+class EventListViewModel(load: suspend () -> ApiResult<List<EventDto>>) : ViewModel() {
+    val events = Loader(viewModelScope, load)
 }
 
 @Composable

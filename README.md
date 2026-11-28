@@ -31,10 +31,16 @@ by marshals, certificates decided from verified progress, and the evaluation too
 
    The sample event code for resuming is in the same file.
 
+## See the screens in Android Studio
+
+The app is built with Jetpack Compose, so screens are Kotlin code, not XML layouts. Open any file in
+`mobile/app/src/debug/java/com/eventqr/app/preview/` (attendee, marshal, organizer setup, organizer results) and choose
+**Split** or **Design** to see every screen with sample data. The screens' code is in `mobile/app/src/main/java/com/eventqr/app/feature/`.
+
 ## Tests
 
     cd backend; ./mvnw test
-    cd mobile; ./gradlew testDebugUnitTest
+    cd mobile; ./gradlew testDebugUnitTest   # also draws every preview into mobile/app/build/previews/
 
 ## Not done yet
 

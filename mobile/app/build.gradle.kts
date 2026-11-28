@@ -81,6 +81,8 @@ android {
         buildConfig = true
     }
     testOptions.unitTests.isReturnDefaultValues = true
+    // Robolectric renders the Android Studio previews in a unit test, so a broken preview fails the build.
+    testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 androidComponents {
@@ -110,8 +112,12 @@ dependencies {
     implementation(libs.mlkit.barcode)
     implementation(libs.zxing.core)
     debugImplementation(libs.compose.tooling)
+    debugImplementation(libs.compose.ui.test.manifest)
 
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test)
+    testImplementation(libs.robolectric)
 }
