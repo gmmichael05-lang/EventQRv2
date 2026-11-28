@@ -18,8 +18,8 @@ by marshals, certificates decided from verified progress, and the evaluation too
 
 2. Open `mobile/` in Android Studio and run the `app` configuration on an emulator. The debug build talks to
    `http://10.0.2.2:8080/`, which is this computer as seen from the emulator. For a phone on the same Wi-Fi, set
-   `eventqr.baseUrl=http://<this computer's address>:8080/` in `mobile/local.properties` and allow that address in
-   `mobile/app/src/debug/res/xml/network_security_debug.xml`.
+   `eventqr.baseUrl=http://<this computer's address>:8080/` in `mobile/local.properties` and rebuild; debug builds
+   allow plain HTTP only to the emulator and that address. Windows Firewall must let Java accept connections on that network.
 3. Sign in with a sample account (all `@eventqr.test`; the password is in
    `backend/src/test/java/com/eventqr/LocalDevApplication.java`):
 

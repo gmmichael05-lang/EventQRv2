@@ -1,3 +1,4 @@
+import java.net.URI
 import java.util.Properties
 
 plugins {
@@ -10,6 +11,40 @@ plugins {
 val local = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
+}
+
+// Debug builds talk to this computer. 10.0.2.2 is this computer as seen from the emulator; for a phone on the
+// same Wi-Fi, set eventqr.baseUrl=http://<this computer's address>:8080/ in local.properties.
+val debugBaseUrl: String = local.getProperty("eventqr.baseUrl", "http://10.0.2.2:8080/")
+
+/** Allows plain HTTP in debug builds only, and only to the emulator's host and the debug backend's address. */
+abstract class DebugNetworkConfig : DefaultTask() {
+    @get:Input abstract val hosts: ListProperty<String>
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun write() {
+        val domains = hosts.get().filter { it.matches(Regex("[A-Za-z0-9.-]+")) }.distinct()
+            .joinToString("\n") { "        <domain>$it</domain>" }
+        val file = outputDir.get().file("xml/network_security_debug.xml").asFile
+        file.parentFile.mkdirs()
+        file.writeText(
+            """
+            |<?xml version="1.0" encoding="utf-8"?>
+            |<!-- Generated for debug builds: plain HTTP to this computer only. Everything else needs HTTPS. -->
+            |<network-security-config>
+            |    <domain-config cleartextTrafficPermitted="true">
+            |$domains
+            |    </domain-config>
+            |</network-security-config>
+            |""".trimMargin()
+        )
+    }
+}
+
+val debugNetworkConfig = tasks.register<DebugNetworkConfig>("debugNetworkConfig") {
+    hosts.set(listOf("10.0.2.2", "localhost", "127.0.0.1", URI(debugBaseUrl).host.orEmpty()))
+    outputDir.set(layout.buildDirectory.dir("generated/debugNetworkConfig/res"))
 }
 
 android {
@@ -26,8 +61,7 @@ android {
 
     buildTypes {
         debug {
-            // 10.0.2.2 is this computer as seen from the emulator.
-            buildConfigField("String", "BASE_URL", "\"${local.getProperty("eventqr.baseUrl", "http://10.0.2.2:8080/")}\"")
+            buildConfigField("String", "BASE_URL", "\"$debugBaseUrl\"")
         }
         release {
             isMinifyEnabled = false
@@ -47,6 +81,12 @@ android {
         buildConfig = true
     }
     testOptions.unitTests.isReturnDefaultValues = true
+}
+
+androidComponents {
+    onVariants(selector().withBuildType("debug")) { variant ->
+        variant.sources.res?.addGeneratedSourceDirectory(debugNetworkConfig, DebugNetworkConfig::outputDir)
+    }
 }
 
 dependencies {
