@@ -32,7 +32,7 @@
 
 ### Task 1: Schema and test support
 `V2__milestone_extension.sql` with the 20 tables, partial unique indexes (one open pause, one active code, one active marshal assignment), the append-only trigger and RLS. `ExtensionTest` builds a running event with three weighted milestones, a marshal and an event code.
-- [ ] Write all module API tests; run; expect failures. Commit.
+- [x] Write all module API tests; run; expect failures. Commit.
 
 ### Task 2: Module 1 (UC-M01 to UC-M04)
 Settings, milestones with quiz questions, weight validation (422 over 100%), schedule guard, progress, marshal assignment.

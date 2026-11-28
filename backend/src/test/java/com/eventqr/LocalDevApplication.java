@@ -14,8 +14,11 @@ public class LocalDevApplication {
         System.setProperty("spring.datasource.password", "");
         System.setProperty("eventqr.jwt.secret", UUID.randomUUID().toString() + UUID.randomUUID());
         System.setProperty("eventqr.seed.enabled", "true");
+        System.setProperty("EVENTQR_API_DOCS", "true");
         // Local-only sample password; see backend/README.md
         System.setProperty("eventqr.seed.password", "EventQr-local-1");
+        // Local-only marshal event code for the sample events.
+        System.setProperty("eventqr.seed.event-code", "Resume2026");
         SpringApplication.run(EventQrApplication.class, args);
     }
 }

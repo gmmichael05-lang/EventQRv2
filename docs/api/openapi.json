@@ -1,0 +1,3756 @@
+{
+  "openapi" : "3.1.0",
+  "info" : {
+    "title" : "EventQR API",
+    "description" : "EventQR base plus the Milestone Verification Extension. Errors use {code, message, nextStep, fieldErrors}. See docs/api/README.md.",
+    "version" : "0.2.0"
+  },
+  "servers" : [ {
+    "url" : "http://localhost",
+    "description" : "Generated server url"
+  } ],
+  "security" : [ {
+    "bearer" : [ ]
+  } ],
+  "paths" : {
+    "/events/{eventId}" : {
+      "get" : {
+        "tags" : [ "event-controller" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EventDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "event-controller" ],
+        "operationId" : "update",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EventRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EventDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/secret-code" : {
+      "put" : {
+        "tags" : [ "secret-code-controller" ],
+        "operationId" : "set",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SetCodeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SetCodeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/milestones/{milestoneId}" : {
+      "put" : {
+        "tags" : [ "milestone-controller" ],
+        "operationId" : "update_1",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "milestoneId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MilestoneRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SavedMilestoneDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "milestone-controller" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "milestoneId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    },
+    "/events/{eventId}/milestone-settings" : {
+      "get" : {
+        "tags" : [ "milestone-settings-controller" ],
+        "operationId" : "get_1",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettingDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "milestone-settings-controller" ],
+        "operationId" : "update_2",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/UpdateSettingRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SettingDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/evaluation/samples/{sampleId}/manual" : {
+      "put" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "manual",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "sampleId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ManualRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ManualDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/evaluation/relay-test-accounts" : {
+      "get" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "testAccounts",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TestAccountDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "setTestAccounts",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/TestAccountsRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TestAccountDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/evaluation/baseline" : {
+      "get" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "baseline",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BaselineDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "saveBaseline",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/BaselineRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/BaselineDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/certificate-rules" : {
+      "get" : {
+        "tags" : [ "certificate-rule-controller" ],
+        "operationId" : "get_2",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CertificateRuleDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put" : {
+        "tags" : [ "certificate-rule-controller" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CertificateRuleRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CertificateRuleDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/milestones/{milestoneId}/completions" : {
+      "post" : {
+        "tags" : [ "milestone-completion-controller" ],
+        "operationId" : "submit",
+        "parameters" : [ {
+          "name" : "milestoneId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "multipart/form-data" : {
+              "schema" : {
+                "type" : "object",
+                "properties" : {
+                  "file" : {
+                    "type" : "string",
+                    "format" : "binary"
+                  }
+                }
+              }
+            },
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/CompletionRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CompletionResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marshal/events/{eventId}/resumes" : {
+      "post" : {
+        "tags" : [ "marshal-mode-controller" ],
+        "operationId" : "resume",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ResumeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResumeResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marshal/events/{eventId}/pause-checks" : {
+      "post" : {
+        "tags" : [ "marshal-mode-controller" ],
+        "operationId" : "check",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LookupRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PauseCheckDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marshal/events/{eventId}/lookup" : {
+      "post" : {
+        "tags" : [ "marshal-mode-controller" ],
+        "operationId" : "lookup",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LookupRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/AttendeePauseStatusDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marshal/events/{eventId}/exit-without-pause" : {
+      "post" : {
+        "tags" : [ "marshal-mode-controller" ],
+        "operationId" : "exitWithoutPause",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LookupRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          }
+        }
+      }
+    },
+    "/events" : {
+      "get" : {
+        "tags" : [ "event-controller" ],
+        "operationId" : "list",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/EventDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "event-controller" ],
+        "operationId" : "create",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/EventRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/EventDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/staff" : {
+      "get" : {
+        "tags" : [ "staff-controller" ],
+        "operationId" : "list_1",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/StaffAssignmentInfo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "staff-controller" ],
+        "operationId" : "add",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AddStaffRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/StaffAssignmentInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/secret-code/generate" : {
+      "post" : {
+        "tags" : [ "secret-code-controller" ],
+        "operationId" : "generate",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SetCodeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/scans" : {
+      "post" : {
+        "tags" : [ "scan-controller" ],
+        "operationId" : "scan",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ScanRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ScanDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/scan-purposes" : {
+      "get" : {
+        "tags" : [ "scan-controller" ],
+        "operationId" : "purposes",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/ScanPurposeDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "scan-controller" ],
+        "operationId" : "addPurpose",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AddPurposeRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ScanPurposeDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/registrations" : {
+      "get" : {
+        "tags" : [ "registration-controller" ],
+        "operationId" : "list_2",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RegistrationInfo"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "registration-controller" ],
+        "operationId" : "register",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/RegistrationDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/questionnaire/responses" : {
+      "post" : {
+        "tags" : [ "questionnaire-controller" ],
+        "operationId" : "respond",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ResponseRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created"
+          }
+        }
+      }
+    },
+    "/events/{eventId}/questionnaire/open" : {
+      "post" : {
+        "tags" : [ "questionnaire-controller" ],
+        "operationId" : "open",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/QuestionnaireDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/pause" : {
+      "post" : {
+        "tags" : [ "pause-controller" ],
+        "operationId" : "pause",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PauseResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/milestones" : {
+      "get" : {
+        "tags" : [ "milestone-controller" ],
+        "operationId" : "list_3",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MilestoneSetDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "milestone-controller" ],
+        "operationId" : "create_1",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/MilestoneRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SavedMilestoneDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/marshals" : {
+      "get" : {
+        "tags" : [ "marshal-controller" ],
+        "operationId" : "list_4",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/StaffRoleDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "marshal-controller" ],
+        "operationId" : "assign",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/AssignMarshalRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MarshalDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/evaluation/samples" : {
+      "get" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "samples",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SamplesDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "draw",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SampleRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SamplesDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/certificate-decisions/retry" : {
+      "post" : {
+        "tags" : [ "certificate-decision-controller" ],
+        "operationId" : "retry",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FinalizeResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/certificate-decisions/finalize" : {
+      "post" : {
+        "tags" : [ "certificate-decision-controller" ],
+        "operationId" : "finalizeAll",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/FinalizeResultDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/register" : {
+      "post" : {
+        "tags" : [ "auth-controller" ],
+        "operationId" : "register_1",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Created",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessionDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login" : {
+      "post" : {
+        "tags" : [ "auth-controller" ],
+        "operationId" : "login",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SessionDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registrations/{registrationId}/timeline" : {
+      "get" : {
+        "tags" : [ "milestone-dashboard-controller" ],
+        "operationId" : "timeline",
+        "parameters" : [ {
+          "name" : "registrationId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/TimelineItemDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registrations/{registrationId}/qr" : {
+      "get" : {
+        "tags" : [ "registration-controller" ],
+        "operationId" : "qr",
+        "parameters" : [ {
+          "name" : "registrationId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/QrDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/registrations/{registrationId}/certificate" : {
+      "get" : {
+        "tags" : [ "certificate-controller" ],
+        "operationId" : "get_3",
+        "parameters" : [ {
+          "name" : "registrationId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/CertificateDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/milestones/{milestoneId}" : {
+      "get" : {
+        "tags" : [ "milestone-completion-controller" ],
+        "operationId" : "detail",
+        "parameters" : [ {
+          "name" : "milestoneId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MilestoneDetailDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me" : {
+      "get" : {
+        "tags" : [ "auth-controller" ],
+        "operationId" : "me",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/registrations" : {
+      "get" : {
+        "tags" : [ "registration-controller" ],
+        "operationId" : "mine",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RegistrationDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marshal/events" : {
+      "get" : {
+        "tags" : [ "marshal-controller" ],
+        "operationId" : "myEvents",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/MarshalEventDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marshal/events/{eventId}/recent" : {
+      "get" : {
+        "tags" : [ "marshal-mode-controller" ],
+        "operationId" : "recent",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/RecentActionDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/secret-code/status" : {
+      "get" : {
+        "tags" : [ "secret-code-controller" ],
+        "operationId" : "status",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SecretCodeStatusDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/questionnaire" : {
+      "get" : {
+        "tags" : [ "questionnaire-controller" ],
+        "operationId" : "get_4",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/QuestionnaireDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/questionnaire/results" : {
+      "get" : {
+        "tags" : [ "questionnaire-controller" ],
+        "operationId" : "results",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ResultsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/progress" : {
+      "get" : {
+        "tags" : [ "progress-controller" ],
+        "operationId" : "eventProgress",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "status",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "NOT_STARTED", "ACTIVE", "PAUSED" ]
+          }
+        }, {
+          "name" : "q",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "sort",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/AttendeeProgressDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/pause-history" : {
+      "get" : {
+        "tags" : [ "pause-history-controller" ],
+        "operationId" : "history",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "type",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "PAUSE", "PAUSE_CHECKED", "RESUME", "WRONG_CODE", "LOCKED_ATTEMPT", "UNAUTHORIZED_RESUME", "EXIT_WITHOUT_PAUSE", "CODE_CHANGED" ]
+          }
+        }, {
+          "name" : "result",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "enum" : [ "ACCEPTED", "REJECTED", "FLAGGED" ]
+          }
+        }, {
+          "name" : "marshalUserId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "registrationId",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "page",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 0
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int32",
+            "default" : 50
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PauseHistoryDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/my-progress" : {
+      "get" : {
+        "tags" : [ "progress-controller" ],
+        "operationId" : "myProgress",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MyProgressDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/my-milestones" : {
+      "get" : {
+        "tags" : [ "milestone-completion-controller" ],
+        "operationId" : "myMilestones",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/MyMilestoneDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/milestone-report" : {
+      "get" : {
+        "tags" : [ "milestone-dashboard-controller" ],
+        "operationId" : "report",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "format",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "default" : "csv"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/milestone-dashboard" : {
+      "get" : {
+        "tags" : [ "milestone-dashboard-controller" ],
+        "operationId" : "dashboard",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/DashboardDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/evaluation/metrics" : {
+      "get" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "metrics",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/MetricsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/evaluation/metrics/export" : {
+      "get" : {
+        "tags" : [ "evaluation-controller" ],
+        "operationId" : "export",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "format",
+          "in" : "query",
+          "required" : false,
+          "schema" : {
+            "type" : "string",
+            "default" : "csv"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "string",
+                  "format" : "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/certificate-decisions/preview" : {
+      "get" : {
+        "tags" : [ "certificate-decision-controller" ],
+        "operationId" : "preview",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PreviewDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/staff/{assignmentId}" : {
+      "delete" : {
+        "tags" : [ "staff-controller" ],
+        "operationId" : "remove",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "assignmentId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    },
+    "/events/{eventId}/marshals/{marshalAssignmentId}" : {
+      "delete" : {
+        "tags" : [ "marshal-controller" ],
+        "operationId" : "remove_1",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }, {
+          "name" : "marshalAssignmentId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "EventRequest" : {
+        "type" : "object",
+        "properties" : {
+          "eventName" : {
+            "type" : "string",
+            "maxLength" : 150,
+            "minLength" : 0
+          },
+          "description" : {
+            "type" : "string",
+            "maxLength" : 2000,
+            "minLength" : 0
+          },
+          "venue" : {
+            "type" : "string",
+            "maxLength" : 200,
+            "minLength" : 0
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        },
+        "required" : [ "endsAt", "eventName", "startsAt", "venue" ]
+      },
+      "EventDto" : {
+        "type" : "object",
+        "properties" : {
+          "eventId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "eventName" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "venue" : {
+            "type" : "string"
+          },
+          "organizerId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "phase" : {
+            "type" : "string",
+            "enum" : [ "UPCOMING", "RUNNING", "ENDED" ]
+          },
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "SetCodeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "confirm" : {
+            "type" : "string"
+          }
+        }
+      },
+      "SetCodeResponse" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "changedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "MilestoneRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "milestoneType" : {
+            "type" : "string",
+            "enum" : [ "SUBMISSION", "QUIZ", "OTHER_ACTIVITY" ]
+          },
+          "weightPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "openAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "closeAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "graded" : {
+            "type" : "boolean"
+          },
+          "linkedScanPurposeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "questions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/QuestionRequest"
+            }
+          }
+        }
+      },
+      "QuestionRequest" : {
+        "type" : "object",
+        "properties" : {
+          "questionText" : {
+            "type" : "string"
+          },
+          "choices" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "correctAnswer" : {
+            "type" : "string"
+          },
+          "points" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "MilestoneDto" : {
+        "type" : "object",
+        "properties" : {
+          "milestoneId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "milestoneType" : {
+            "type" : "string",
+            "enum" : [ "SUBMISSION", "QUIZ", "OTHER_ACTIVITY" ]
+          },
+          "weightPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "openAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "closeAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "graded" : {
+            "type" : "boolean"
+          },
+          "maxScore" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "excellenceMinScorePct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "linkedScanPurposeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "displayOrder" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "questions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/QuestionDto"
+            }
+          }
+        }
+      },
+      "QuestionDto" : {
+        "type" : "object",
+        "properties" : {
+          "questionId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "questionText" : {
+            "type" : "string"
+          },
+          "choices" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "correctAnswer" : {
+            "type" : "string"
+          },
+          "points" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "SavedMilestoneDto" : {
+        "type" : "object",
+        "properties" : {
+          "milestone" : {
+            "$ref" : "#/components/schemas/MilestoneDto"
+          },
+          "totalWeight" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "setStatus" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "READY" ]
+          }
+        }
+      },
+      "UpdateSettingRequest" : {
+        "type" : "object",
+        "properties" : {
+          "enabled" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "SettingDto" : {
+        "type" : "object",
+        "properties" : {
+          "eventId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "milestonesEnabled" : {
+            "type" : "boolean"
+          },
+          "setStatus" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "READY" ]
+          },
+          "milestoneCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalWeight" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "locked" : {
+            "type" : "boolean"
+          },
+          "eventStarted" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ManualRequest" : {
+        "type" : "object",
+        "properties" : {
+          "manualProgressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "expectedCertificateType" : {
+            "type" : "string",
+            "enum" : [ "EXCELLENCE", "COMPLETION", "PARTICIPATION", "ATTENDANCE" ]
+          }
+        }
+      },
+      "ManualDto" : {
+        "type" : "object",
+        "properties" : {
+          "manualProgressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "expectedCertificateType" : {
+            "type" : "string",
+            "enum" : [ "EXCELLENCE", "COMPLETION", "PARTICIPATION", "ATTENDANCE" ]
+          }
+        }
+      },
+      "TestAccountsRequest" : {
+        "type" : "object",
+        "properties" : {
+          "registrationIds" : {
+            "type" : "array",
+            "items" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          }
+        }
+      },
+      "TestAccountDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BaselineRequest" : {
+        "type" : "object",
+        "properties" : {
+          "verificationMethod" : {
+            "type" : "string"
+          },
+          "certificateBasis" : {
+            "type" : "string"
+          },
+          "timeSpentMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "notes" : {
+            "type" : "string"
+          }
+        }
+      },
+      "BaselineDto" : {
+        "type" : "object",
+        "properties" : {
+          "verificationMethod" : {
+            "type" : "string"
+          },
+          "certificateBasis" : {
+            "type" : "string"
+          },
+          "timeSpentMin" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "notes" : {
+            "type" : "string"
+          },
+          "recordedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "CertificateRuleRequest" : {
+        "type" : "object",
+        "properties" : {
+          "participationThresholdPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "excellenceRequiresCompletion" : {
+            "type" : "boolean"
+          },
+          "minScores" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MinScore"
+            }
+          }
+        }
+      },
+      "MinScore" : {
+        "type" : "object",
+        "properties" : {
+          "milestoneId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "minScorePct" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CertificateRuleDto" : {
+        "type" : "object",
+        "properties" : {
+          "participationThresholdPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "excellenceRequiresCompletion" : {
+            "type" : "boolean"
+          },
+          "gradedMilestones" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/GradedMilestoneDto"
+            }
+          },
+          "editable" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "GradedMilestoneDto" : {
+        "type" : "object",
+        "properties" : {
+          "milestoneId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "maxScore" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "minScorePct" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CompletionResultDto" : {
+        "type" : "object",
+        "properties" : {
+          "completionId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "milestoneId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "completedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "score" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "maxScore" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "progressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "CompletionRequest" : {
+        "type" : "object",
+        "properties" : {
+          "answers" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "ResumeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "qrValue" : {
+            "type" : "string"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "durationMs" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "ResumeResultDto" : {
+        "type" : "object",
+        "properties" : {
+          "status" : {
+            "type" : "string",
+            "enum" : [ "NOT_STARTED", "ACTIVE", "PAUSED" ]
+          },
+          "pausedDurationSec" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "LookupRequest" : {
+        "type" : "object",
+        "properties" : {
+          "qrValue" : {
+            "type" : "string"
+          },
+          "durationMs" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "PauseCheckDto" : {
+        "type" : "object",
+        "properties" : {
+          "pauseId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "checkedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AttendeePauseStatusDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "eventName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "NOT_STARTED", "ACTIVE", "PAUSED" ]
+          },
+          "progressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pause" : {
+            "$ref" : "#/components/schemas/PauseInfo"
+          }
+        }
+      },
+      "PauseInfo" : {
+        "type" : "object",
+        "properties" : {
+          "pauseId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pausedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "checkStatus" : {
+            "type" : "string"
+          },
+          "checkedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AddStaffRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "email" ]
+      },
+      "StaffAssignmentInfo" : {
+        "type" : "object",
+        "properties" : {
+          "assignmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "eventId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staffUserId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          }
+        }
+      },
+      "ScanRequest" : {
+        "type" : "object",
+        "properties" : {
+          "qrValue" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "scanPurposeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        },
+        "required" : [ "qrValue", "scanPurposeId" ]
+      },
+      "ScanDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "purposeName" : {
+            "type" : "string"
+          },
+          "purposeType" : {
+            "type" : "string",
+            "enum" : [ "ENTRY", "ATTENDANCE", "VISIT" ]
+          },
+          "scannedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "AddPurposeRequest" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "name" ]
+      },
+      "ScanPurposeDto" : {
+        "type" : "object",
+        "properties" : {
+          "scanPurposeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "purposeType" : {
+            "type" : "string",
+            "enum" : [ "ENTRY", "ATTENDANCE", "VISIT" ]
+          }
+        }
+      },
+      "RegistrationDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "currentEventStatus" : {
+            "type" : "string"
+          },
+          "event" : {
+            "$ref" : "#/components/schemas/EventDto"
+          }
+        }
+      },
+      "ResponseRequest" : {
+        "type" : "object",
+        "properties" : {
+          "consent" : {
+            "type" : "boolean"
+          },
+          "ratings" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
+          }
+        }
+      },
+      "ItemDto" : {
+        "type" : "object",
+        "properties" : {
+          "itemId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "construct" : {
+            "type" : "string",
+            "enum" : [ "PERCEIVED_USEFULNESS", "PERCEIVED_EASE_OF_USE" ]
+          },
+          "itemText" : {
+            "type" : "string"
+          }
+        }
+      },
+      "QuestionnaireDto" : {
+        "type" : "object",
+        "properties" : {
+          "eventName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "alreadyAnswered" : {
+            "type" : "boolean"
+          },
+          "userGroup" : {
+            "type" : "string",
+            "enum" : [ "ORGANIZER", "MARSHAL", "ATTENDEE" ]
+          },
+          "items" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ItemDto"
+            }
+          }
+        }
+      },
+      "PauseResultDto" : {
+        "type" : "object",
+        "properties" : {
+          "status" : {
+            "type" : "string",
+            "enum" : [ "NOT_STARTED", "ACTIVE", "PAUSED" ]
+          },
+          "pauseId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pausedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "progressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "checkStatus" : {
+            "type" : "string"
+          },
+          "alreadyPaused" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "AssignMarshalRequest" : {
+        "type" : "object",
+        "properties" : {
+          "staffAssignmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "MarshalDto" : {
+        "type" : "object",
+        "properties" : {
+          "marshalAssignmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staffAssignmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "eventId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "SampleRequest" : {
+        "type" : "object",
+        "properties" : {
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "MilestoneLine" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "weightPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "SampleDto" : {
+        "type" : "object",
+        "properties" : {
+          "sampleId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "manual" : {
+            "$ref" : "#/components/schemas/ManualDto"
+          }
+        }
+      },
+      "SamplesDto" : {
+        "type" : "object",
+        "properties" : {
+          "eventEnded" : {
+            "type" : "boolean"
+          },
+          "attendedCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "milestones" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MilestoneLine"
+            }
+          },
+          "entered" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "samples" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SampleDto"
+            }
+          }
+        }
+      },
+      "FinalizeResultDto" : {
+        "type" : "object",
+        "properties" : {
+          "counts" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          },
+          "sent" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "failed" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "RegisterRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "format" : "email",
+            "maxLength" : 254,
+            "minLength" : 0
+          },
+          "password" : {
+            "type" : "string",
+            "maxLength" : 2147483647,
+            "minLength" : 8
+          },
+          "fullName" : {
+            "type" : "string",
+            "maxLength" : 120,
+            "minLength" : 0
+          }
+        },
+        "required" : [ "email", "fullName", "password" ]
+      },
+      "SessionDto" : {
+        "type" : "object",
+        "properties" : {
+          "token" : {
+            "type" : "string"
+          },
+          "user" : {
+            "$ref" : "#/components/schemas/UserDto"
+          }
+        }
+      },
+      "UserDto" : {
+        "type" : "object",
+        "properties" : {
+          "userId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "role" : {
+            "type" : "string",
+            "enum" : [ "ORGANIZER", "STAFF", "ATTENDEE" ]
+          }
+        }
+      },
+      "LoginRequest" : {
+        "type" : "object",
+        "properties" : {
+          "email" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "password" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "email", "password" ]
+      },
+      "TimelineItemDto" : {
+        "type" : "object",
+        "properties" : {
+          "at" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "kind" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "detail" : {
+            "type" : "string"
+          }
+        }
+      },
+      "QrDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "eventId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "eventName" : {
+            "type" : "string"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "credentialId" : {
+            "type" : "string"
+          },
+          "qrValue" : {
+            "type" : "string"
+          }
+        }
+      },
+      "CertificateDto" : {
+        "type" : "object",
+        "properties" : {
+          "certificateNo" : {
+            "type" : "string"
+          },
+          "certificateType" : {
+            "type" : "string"
+          },
+          "eventName" : {
+            "type" : "string"
+          },
+          "venue" : {
+            "type" : "string"
+          },
+          "eventDate" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "issuedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "MilestoneDetailDto" : {
+        "type" : "object",
+        "properties" : {
+          "milestone" : {
+            "$ref" : "#/components/schemas/MyMilestoneDto"
+          },
+          "questions" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/QuestionView"
+            }
+          }
+        }
+      },
+      "MyMilestoneDto" : {
+        "type" : "object",
+        "properties" : {
+          "milestoneId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "milestoneType" : {
+            "type" : "string",
+            "enum" : [ "SUBMISSION", "QUIZ", "OTHER_ACTIVITY" ]
+          },
+          "weightPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "openAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "closeAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "state" : {
+            "type" : "string",
+            "enum" : [ "COMPLETED", "OPEN", "UPCOMING", "CLOSED", "LOCKED" ]
+          },
+          "graded" : {
+            "type" : "boolean"
+          },
+          "maxScore" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "score" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "completedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "linkedToScan" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "QuestionView" : {
+        "type" : "object",
+        "properties" : {
+          "questionId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "questionText" : {
+            "type" : "string"
+          },
+          "choices" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "points" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "MarshalEventDto" : {
+        "type" : "object",
+        "properties" : {
+          "eventId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "eventName" : {
+            "type" : "string"
+          },
+          "venue" : {
+            "type" : "string"
+          },
+          "startsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "endsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "RecentActionDto" : {
+        "type" : "object",
+        "properties" : {
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "entryType" : {
+            "type" : "string",
+            "enum" : [ "PAUSE", "PAUSE_CHECKED", "RESUME", "WRONG_CODE", "LOCKED_ATTEMPT", "UNAUTHORIZED_RESUME", "EXIT_WITHOUT_PAUSE", "CODE_CHANGED" ]
+          },
+          "result" : {
+            "type" : "string",
+            "enum" : [ "ACCEPTED", "REJECTED", "FLAGGED" ]
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "SecretCodeStatusDto" : {
+        "type" : "object",
+        "properties" : {
+          "codeSet" : {
+            "type" : "boolean"
+          },
+          "lastChangedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "RegistrationInfo" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "eventId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "attendeeEmail" : {
+            "type" : "string"
+          }
+        }
+      },
+      "GroupMeans" : {
+        "type" : "object",
+        "properties" : {
+          "responses" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "usefulness" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "easeOfUse" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "mean" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "usefulnessMet" : {
+            "type" : "boolean"
+          },
+          "easeOfUseMet" : {
+            "type" : "boolean"
+          },
+          "met" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "ResultsDto" : {
+        "type" : "object",
+        "properties" : {
+          "status" : {
+            "type" : "string"
+          },
+          "responses" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "overall" : {
+            "$ref" : "#/components/schemas/GroupMeans"
+          },
+          "groups" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "$ref" : "#/components/schemas/GroupMeans"
+            }
+          }
+        }
+      },
+      "AttendeeProgressDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "attendeeEmail" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "NOT_STARTED", "ACTIVE", "PAUSED" ]
+          },
+          "progressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          }
+        }
+      },
+      "AttendeeTotalDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "totalPausedSec" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "pauses" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "flaggedAttempts" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "notResumed" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "LogEntryDto" : {
+        "type" : "object",
+        "properties" : {
+          "logId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "entryType" : {
+            "type" : "string",
+            "enum" : [ "PAUSE", "PAUSE_CHECKED", "RESUME", "WRONG_CODE", "LOCKED_ATTEMPT", "UNAUTHORIZED_RESUME", "EXIT_WITHOUT_PAUSE", "CODE_CHANGED" ]
+          },
+          "result" : {
+            "type" : "string",
+            "enum" : [ "ACCEPTED", "REJECTED", "FLAGGED" ]
+          },
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "marshalUserId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "marshalName" : {
+            "type" : "string"
+          },
+          "actorName" : {
+            "type" : "string"
+          },
+          "detail" : {
+            "type" : "string"
+          },
+          "actionDurationMs" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "createdAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "PauseHistoryDto" : {
+        "type" : "object",
+        "properties" : {
+          "entries" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/LogEntryDto"
+            }
+          },
+          "total" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "page" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "size" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totals" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AttendeeTotalDto"
+            }
+          },
+          "marshals" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Person"
+            }
+          },
+          "attendees" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Person"
+            }
+          }
+        }
+      },
+      "Person" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "MyProgressDto" : {
+        "type" : "object",
+        "properties" : {
+          "eventId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "eventName" : {
+            "type" : "string"
+          },
+          "milestonesEnabled" : {
+            "type" : "boolean"
+          },
+          "setStatus" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "READY" ]
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "NOT_STARTED", "ACTIVE", "PAUSED" ]
+          },
+          "progressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "completedCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "totalCount" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "pausedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "milestones" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MyMilestoneDto"
+            }
+          }
+        }
+      },
+      "MilestoneSetDto" : {
+        "type" : "object",
+        "properties" : {
+          "milestones" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/MilestoneDto"
+            }
+          },
+          "totalWeight" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "setStatus" : {
+            "type" : "string",
+            "enum" : [ "DRAFT", "READY" ]
+          },
+          "milestonesEnabled" : {
+            "type" : "boolean"
+          },
+          "readOnly" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "AttendeeRowDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "string",
+            "enum" : [ "NOT_STARTED", "ACTIVE", "PAUSED" ]
+          },
+          "progressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "proposedType" : {
+            "type" : "string",
+            "enum" : [ "EXCELLENCE", "COMPLETION", "PARTICIPATION", "ATTENDANCE" ]
+          },
+          "finalType" : {
+            "type" : "string",
+            "enum" : [ "EXCELLENCE", "COMPLETION", "PARTICIPATION", "ATTENDANCE" ]
+          }
+        }
+      },
+      "DashboardDto" : {
+        "type" : "object",
+        "properties" : {
+          "eventName" : {
+            "type" : "string"
+          },
+          "summary" : {
+            "$ref" : "#/components/schemas/DashboardSummary"
+          },
+          "attendees" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/AttendeeRowDto"
+            }
+          }
+        }
+      },
+      "DashboardSummary" : {
+        "type" : "object",
+        "properties" : {
+          "attendees" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "active" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "paused" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "notStarted" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "averageProgressPct" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "flaggedAttempts" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "avgPauseCheckMs" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "avgResumeMs" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "countByType" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          }
+        }
+      },
+      "StaffRoleDto" : {
+        "type" : "object",
+        "properties" : {
+          "staffAssignmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "staffUserId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "fullName" : {
+            "type" : "string"
+          },
+          "email" : {
+            "type" : "string"
+          },
+          "marshal" : {
+            "type" : "boolean"
+          },
+          "marshalAssignmentId" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        }
+      },
+      "MetricsDto" : {
+        "type" : "object",
+        "properties" : {
+          "progressAccuracy" : {
+            "$ref" : "#/components/schemas/Ratio"
+          },
+          "certificateAgreement" : {
+            "$ref" : "#/components/schemas/Ratio"
+          },
+          "relayPrevention" : {
+            "$ref" : "#/components/schemas/Ratio"
+          },
+          "avgPauseCheckMs" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "avgResumeMs" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "sampled" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "entered" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "baseline" : {
+            "$ref" : "#/components/schemas/BaselineDto"
+          },
+          "generatedAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          }
+        }
+      },
+      "Ratio" : {
+        "type" : "object",
+        "properties" : {
+          "numerator" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "denominator" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "percent" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "targetPct" : {
+            "type" : "number",
+            "format" : "double"
+          },
+          "met" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "PreviewDto" : {
+        "type" : "object",
+        "properties" : {
+          "milestonesEnabled" : {
+            "type" : "boolean"
+          },
+          "eventEnded" : {
+            "type" : "boolean"
+          },
+          "eventEndsAt" : {
+            "type" : "string",
+            "format" : "date-time"
+          },
+          "finalized" : {
+            "type" : "boolean"
+          },
+          "counts" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "type" : "integer",
+              "format" : "int64"
+            }
+          },
+          "attendees" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/ProposalDto"
+            }
+          }
+        }
+      },
+      "ProposalDto" : {
+        "type" : "object",
+        "properties" : {
+          "registrationId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeId" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "attendeeName" : {
+            "type" : "string"
+          },
+          "certificateType" : {
+            "type" : "string",
+            "enum" : [ "EXCELLENCE", "COMPLETION", "PARTICIPATION", "ATTENDANCE" ]
+          },
+          "progressPct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "gradedScorePct" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "ruleApplied" : {
+            "type" : "string"
+          },
+          "pausedNotResumed" : {
+            "type" : "boolean"
+          },
+          "sendStatus" : {
+            "type" : "string"
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "bearer" : {
+        "type" : "http",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}

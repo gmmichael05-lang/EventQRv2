@@ -21,23 +21,34 @@ class SampleDataTest extends IntegrationTest {
         sample.create(PASSWORD);
         List<String> phases = new ArrayList<>();
         read(get("/events", "organizer@eventqr.test")).forEach(e -> phases.add(e.get("phase").asText()));
-        assertThat(phases).containsExactlyInAnyOrder("UPCOMING", "RUNNING", "ENDED");
+        assertThat(phases).containsExactlyInAnyOrder("UPCOMING", "RUNNING", "ENDED", "ENDED");
         assertThat(count("select count(*) from eventqr.user_account")).isEqualTo(10);
     }
 
     @Test
     void staffAndAttendeesCanSignIn() throws Exception {
         sample.create(PASSWORD);
-        get("/events", "maria@eventqr.test").andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(3));
-        get("/me/registrations", "john@eventqr.test").andExpect(jsonPath("$.length()").value(3));
+        get("/events", "maria@eventqr.test").andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(4));
+        get("/me/registrations", "john@eventqr.test").andExpect(jsonPath("$.length()").value(4));
     }
 
     @Test
     void theEndedEventHasPeopleWhoAttendedAndOneWhoDidNot() throws Exception {
         sample.create(PASSWORD);
-        assertThat(count("select count(*) from eventqr.entry_transaction")).isEqualTo(5);
+        assertThat(count("select count(*) from eventqr.entry_transaction")).isEqualTo(12);
         assertThat(count("select count(*) from eventqr.event_registration where current_event_status = 'ENTERED'"))
-                .isEqualTo(5);
+                .isEqualTo(12);
+    }
+
+    @Test
+    void milestoneEventsAreReadyToTry() throws Exception {
+        sample.create(PASSWORD);
+        assertThat(count("select count(*) from eventqr.event_milestone_setting where set_status = 'READY'")).isEqualTo(2);
+        assertThat(count("select count(*) from eventqr.milestone")).isEqualTo(7);
+        assertThat(count("select count(*) from eventqr.marshal_assignment")).isEqualTo(3);
+        assertThat(count("select count(*) from eventqr.pause_record where status = 'OPEN'")).isEqualTo(1);
+        assertThat(count("select count(*) from eventqr.event_secret_code")).isZero();
+        get("/marshal/events", "maria@eventqr.test").andExpect(jsonPath("$.length()").value(2));
     }
 
     @Test

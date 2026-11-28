@@ -17,7 +17,10 @@ import com.eventqr.integration.UserRole;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,10 +38,12 @@ public class SampleData {
     private final EntryTransactionRepository entries;
     private final PasswordEncoder passwords;
     private final Clock clock;
+    private final ApplicationEventPublisher publisher;
 
     SampleData(UserAccountRepository users, EventRepository events, ScanPurposeRepository purposes,
                StaffAssignmentRepository staff, RegistrationService registrations,
-               EntryTransactionRepository entries, PasswordEncoder passwords, Clock clock) {
+               EntryTransactionRepository entries, PasswordEncoder passwords, Clock clock,
+               ApplicationEventPublisher publisher) {
         this.users = users;
         this.events = events;
         this.purposes = purposes;
@@ -47,6 +52,7 @@ public class SampleData {
         this.entries = entries;
         this.passwords = passwords;
         this.clock = clock;
+        this.publisher = publisher;
     }
 
     @Transactional
@@ -73,19 +79,31 @@ public class SampleData {
                 user("grace", "Grace Ong", UserRole.ATTENDEE, hash, now));
 
         Instant today = now.truncatedTo(java.time.temporal.ChronoUnit.HOURS);
-        event(organizer, crew, attendees, "Cloud Career Seminar", "Room 301",
-                today.minus(Duration.ofDays(2)), today.minus(Duration.ofDays(2)).plus(Duration.ofHours(6)), now);
-        event(organizer, crew, attendees, "Annual Tech Summit", "Main Auditorium, Building A",
-                today.minus(Duration.ofHours(1)), today.plus(Duration.ofHours(10)), now);
-        event(organizer, crew, attendees, "Student Research Day", "Innovation Hall",
-                today.plus(Duration.ofDays(7)), today.plus(Duration.ofDays(7)).plus(Duration.ofHours(8)), now);
+        Map<String, Long> made = new LinkedHashMap<>();
+        made.put("ended", event(organizer, crew, attendees, "Cloud Career Seminar", "Room 301",
+                today.minus(Duration.ofDays(2)), today.minus(Duration.ofDays(2)).plus(Duration.ofHours(6)), now));
+        made.put("running", event(organizer, crew, attendees, "Annual Tech Summit", "Main Auditorium, Building A",
+                today.minus(Duration.ofHours(1)), today.plus(Duration.ofHours(10)), now));
+        made.put("upcoming", event(organizer, crew, attendees, "Student Research Day", "Innovation Hall",
+                today.plus(Duration.ofDays(7)), today.plus(Duration.ofDays(7)).plus(Duration.ofHours(8)), now));
+        made.put("endedWithMilestones", event(organizer, crew, attendees, "Hackathon Finals", "Engineering Lab",
+                today.minus(Duration.ofDays(1)), today.minus(Duration.ofDays(1)).plus(Duration.ofHours(8)), now));
+        Map<String, Long> people = new LinkedHashMap<>();
+        people.put("organizer", organizer.getUserId());
+        crew.forEach(c -> people.put(c.getEmail().replace(DOMAIN, ""), c.getUserId()));
+        attendees.forEach(a -> people.put(a.getEmail().replace(DOMAIN, ""), a.getUserId()));
+        publisher.publishEvent(new SampleDataCreated(made, people));
+    }
+
+    /** Lets the extension add its own sample data to the same events. */
+    public record SampleDataCreated(Map<String, Long> events, Map<String, Long> users) {
     }
 
     private UserAccount user(String name, String fullName, UserRole role, String hash, Instant now) {
         return users.save(new UserAccount(name + DOMAIN, hash, fullName, role, now));
     }
 
-    private void event(UserAccount organizer, List<UserAccount> crew, List<UserAccount> attendees, String name,
+    private Long event(UserAccount organizer, List<UserAccount> crew, List<UserAccount> attendees, String name,
                        String venue, Instant startsAt, Instant endsAt, Instant now) {
         Event event = new Event(organizer.getUserId(), now);
         event.describe(name, "Sample event.", venue, startsAt, endsAt);
@@ -104,5 +122,6 @@ public class SampleData {
                 entries.save(new EntryTransaction(r.getRegistrationId(), crew.get(0).getUserId(), startsAt));
             }
         }
+        return id;
     }
 }

@@ -19,3 +19,5 @@ mobile/local.properties
 .idea/
 .vscode/
 *.iml
+# Copies of the team documents for local reference
+docs/reference/
