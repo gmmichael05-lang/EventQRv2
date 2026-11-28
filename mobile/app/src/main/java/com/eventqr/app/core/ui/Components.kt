@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -116,7 +117,9 @@ fun AppScaffold(
 /** A scrolling page with the standard spacing. */
 @Composable
 fun Page(padding: PaddingValues, content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
+    // Make room for the keyboard beyond what the bars already take, so focused fields and buttons stay visible.
+    Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()
+        .verticalScroll(rememberScrollState()).padding(16.dp),
     verticalArrangement = Arrangement.spacedBy(12.dp),
     content = content,
 )

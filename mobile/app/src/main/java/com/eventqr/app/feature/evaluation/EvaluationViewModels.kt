@@ -40,11 +40,23 @@ class EvaluationViewModel(
     private val setAccounts: suspend (List<Long>) -> ApiResult<List<TestAccountDto>>,
     val export: suspend (String) -> ResponseBody,
 ) : ViewModel() {
+    /** No baseline yet (204) is a normal, loaded state: the form simply starts empty. */
     val baseline = Loader(viewModelScope) {
-        loadBaseline().also { r -> if (r is ApiResult.Ok) r.value?.let { b -> baselineForm.value = BaselineForm(b.verificationMethod, b.certificateBasis, b.timeSpentMin?.toString().orEmpty(), b.notes.orEmpty()) } }
+        when (val r = loadBaseline()) {
+            is ApiResult.Ok -> {
+                r.value?.let { b -> baselineForm.value = BaselineForm(b.verificationMethod, b.certificateBasis, b.timeSpentMin?.toString().orEmpty(), b.notes.orEmpty()) }
+                ApiResult.Ok(Unit)
+            }
+            is ApiResult.Problem -> r
+        }
     }
     val samples = Loader(viewModelScope) {
-        loadSamples().also { r -> if (r is ApiResult.Ok) drafts.value = r.value.samples.associate { s -> s.sampleId to ManualDraft(s.manual?.manualProgressPct?.toString().orEmpty(), s.manual?.expectedCertificateType, saved = s.manual != null) } }
+        loadSamples().also { r ->
+            if (r is ApiResult.Ok) {
+                drafts.value = r.value.samples.associate { s -> s.sampleId to ManualDraft(s.manual?.manualProgressPct?.toString().orEmpty(), s.manual?.expectedCertificateType, saved = s.manual != null) }
+                enteredIds.value = r.value.samples.filter { it.manual != null }.map { it.sampleId }.toSet()
+            }
+        }
     }
     val metrics = Loader(viewModelScope, loadMetrics)
     val accounts = Loader(viewModelScope, loadAccounts)
@@ -54,6 +66,9 @@ class EvaluationViewModel(
     val baselineState = baselineForm.asStateFlow()
     private val drafts = MutableStateFlow<Map<Long, ManualDraft>>(emptyMap())
     val manual = drafts.asStateFlow()
+    /** Sampled attendees with a manual entry on the server; editing a saved entry keeps it counted. */
+    private val enteredIds = MutableStateFlow<Set<Long>>(emptySet())
+    val entered = enteredIds.asStateFlow()
     private val sizeState = MutableStateFlow("")
     val sampleSize = sizeState.asStateFlow()
 
@@ -80,7 +95,7 @@ class EvaluationViewModel(
     fun onSize(v: String) { sizeState.value = v.filter(Char::isDigit).take(4) }
     fun draw() {
         val size = sampleSize.value.toIntOrNull() ?: return
-        action.run({ draw.invoke(size) }) { samples.set(it); drafts.value = it.samples.associate { s -> s.sampleId to ManualDraft() } }
+        action.run({ draw.invoke(size) }) { samples.set(it); drafts.value = it.samples.associate { s -> s.sampleId to ManualDraft() }; enteredIds.value = emptySet() }
     }
 
     fun onManualProgress(id: Long, v: String) = drafts.update { it + (id to (it[id] ?: ManualDraft()).copy(progress = v.filter(Char::isDigit).take(3), error = null, saved = false)) }
@@ -95,7 +110,7 @@ class EvaluationViewModel(
             else -> null
         }
         if (error != null) { drafts.update { it + (id to d.copy(error = error)) }; return }
-        action.run({ saveManual(id, ManualRequest(progress, d.type)) }) { drafts.update { m -> m + (id to d.copy(saved = true)) } }
+        action.run({ saveManual(id, ManualRequest(progress, d.type)) }) { drafts.update { m -> m + (id to d.copy(saved = true)) }; enteredIds.update { it + id } }
     }
 
     fun toggleAccount(registrationId: Long, on: Boolean) {

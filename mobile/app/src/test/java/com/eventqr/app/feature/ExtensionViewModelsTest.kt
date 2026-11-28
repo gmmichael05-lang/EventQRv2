@@ -25,6 +25,10 @@ import com.eventqr.app.core.network.ResumeResultDto
 import com.eventqr.app.core.network.SavedMilestoneDto
 import com.eventqr.app.core.network.SetCodeRequest
 import com.eventqr.app.core.network.SetStatus
+import com.eventqr.app.core.network.SampleDto
+import com.eventqr.app.core.network.SamplesDto
+import com.eventqr.app.core.network.CertificateType
+import com.eventqr.app.core.network.ManualDto
 import com.eventqr.app.feature.evaluation.FeedbackViewModel
 import com.eventqr.app.feature.marshal.MarshalModeViewModel
 import com.eventqr.app.feature.milestone.MilestoneFormViewModel
@@ -244,6 +248,42 @@ class ExtensionViewModelsTest {
         assertEquals(invalid, vm.state.value.problem)
         vm.scanNext()
         assertTrue(vm.state.value.scanning)
+    }
+
+    // ---- evaluation
+
+    @Test
+    fun noBaselineYetIsALoadedEmptyForm() = runTest {
+        val vm = com.eventqr.app.feature.evaluation.EvaluationViewModel(
+            loadBaseline = { ApiResult.Ok(null) }, saveBaseline = { ApiResult.NetworkError },
+            loadSamples = { ApiResult.NetworkError }, draw = { ApiResult.NetworkError }, saveManual = { _, _ -> ApiResult.NetworkError },
+            loadMetrics = { ApiResult.NetworkError }, loadAccounts = { ApiResult.NetworkError }, setAccounts = { ApiResult.NetworkError },
+            export = { error("unused") },
+        )
+        vm.baseline.refresh()
+        advanceUntilIdle()
+        assertNotNull(vm.baseline.state.value.data)
+        assertFalse(vm.baseline.state.value.loading)
+        assertEquals("", vm.baselineState.value.method)
+    }
+
+    @Test
+    fun savingAManualEntryCountsItAsVerified() = runTest {
+        val sample = SampleDto(sampleId = 7, registrationId = 70, attendeeName = "Nina Lim", manual = null)
+        val vm = com.eventqr.app.feature.evaluation.EvaluationViewModel(
+            loadBaseline = { ApiResult.Ok(null) }, saveBaseline = { ApiResult.NetworkError },
+            loadSamples = { ApiResult.Ok(SamplesDto(eventEnded = true, attendedCount = 5, entered = 0, milestones = emptyList(), samples = listOf(sample))) },
+            draw = { ApiResult.NetworkError }, saveManual = { _, r -> ApiResult.Ok(ManualDto(r.manualProgressPct!!, r.expectedCertificateType!!)) },
+            loadMetrics = { ApiResult.NetworkError }, loadAccounts = { ApiResult.NetworkError }, setAccounts = { ApiResult.NetworkError },
+            export = { error("unused") },
+        )
+        vm.samples.refresh(); advanceUntilIdle()
+        assertEquals(0, vm.entered.value.size)
+        vm.onManualProgress(7, "70"); vm.onManualType(7, CertificateType.COMPLETION)
+        vm.saveManual(7); advanceUntilIdle()
+        assertEquals(setOf(7L), vm.entered.value)
+        vm.onManualProgress(7, "80")
+        assertEquals(setOf(7L), vm.entered.value)
     }
 
     // ---- secret code and questionnaire

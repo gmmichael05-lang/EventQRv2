@@ -41,8 +41,18 @@ class DashboardApiTest extends ExtensionTest {
                 .andExpect(jsonPath("$[1].kind").value("COMPLETION"))
                 .andExpect(jsonPath("$[2].kind").value("PAUSE"))
                 .andExpect(jsonPath("$[3].kind").value("FLAG"))
-                .andExpect(jsonPath("$[4].kind").value("RESUME"));
+                .andExpect(jsonPath("$[4].kind").value("RESUME"))
+                .andExpect(jsonPath("$[4].detail").value("Marshal Name of marshal@x.com, paused 5 min, took 4 s"));
         get("/registrations/" + registration + "/timeline", "a@x.com").andExpect(status().isForbidden());
+    }
+
+    @Test
+    void pauseSpanReadsInMinutesAndHours() {
+        java.time.Instant t = java.time.Instant.parse("2026-11-28T08:00:00Z");
+        org.assertj.core.api.Assertions.assertThat(AttendeeTimelineBuilder.pausedFor(t, t.plusSeconds(42))).isEqualTo(", paused 42 s");
+        org.assertj.core.api.Assertions.assertThat(AttendeeTimelineBuilder.pausedFor(t, t.plusSeconds(1497))).isEqualTo(", paused 24 min");
+        org.assertj.core.api.Assertions.assertThat(AttendeeTimelineBuilder.pausedFor(t, t.plusSeconds(3900))).isEqualTo(", paused 1 h 5 min");
+        org.assertj.core.api.Assertions.assertThat(AttendeeTimelineBuilder.pausedFor(null, t)).isEmpty();
     }
 
     @Test

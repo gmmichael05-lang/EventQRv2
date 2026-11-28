@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -35,6 +37,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -99,8 +103,8 @@ fun MilestoneFormScreen(vm: MilestoneFormViewModel, onQuestions: () -> Unit, onD
             when (s.type) {
                 MilestoneType.QUIZ -> AppCard {
                     SectionTitle("Quiz settings")
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(s.graded, vm::onGraded)
+                    Row(Modifier.fillMaxWidth().toggleable(s.graded, role = Role.Checkbox, onValueChange = vm::onGraded), verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(s.graded, null)
                         Column {
                             Text("Graded", fontWeight = FontWeight.SemiBold)
                             Text("Attendees are scored against the answer key.", color = Eq.Muted, style = MaterialTheme.typography.bodySmall)
@@ -164,7 +168,10 @@ fun QuizBuilderScreen(vm: MilestoneFormViewModel, onBack: () -> Unit) {
                             border = BorderStroke(1.dp, if (q.correct == c) Color(0xFF86EFAC) else Eq.Border),
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                RadioButton(q.correct == c, { vm.onCorrect(i, c) })
+                                RadioButton(
+                                    q.correct == c, { vm.onCorrect(i, c) },
+                                    Modifier.semantics { contentDescription = "Choice ${c + 1} is the correct answer" },
+                                )
                                 AppTextField("Choice ${c + 1}", choice, { vm.onChoice(i, c, it) }, Modifier.weight(1f))
                                 if (q.choices.size > 2) IconButton({ vm.removeChoice(i, c) }) { Icon(Icons.Outlined.Delete, "Remove choice ${c + 1}") }
                             }

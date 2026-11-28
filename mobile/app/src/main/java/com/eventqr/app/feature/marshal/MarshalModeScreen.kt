@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -22,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -115,7 +117,11 @@ fun MarshalModeScreen(vm: MarshalModeViewModel, eventName: String, onBack: () ->
                 }
                 QrScannerView(vm::onCode, askedForCamera, { askedForCamera = true })
                 AppCard {
-                    AppTextField("Or type the code", typed, { typed = it })
+                    AppTextField(
+                        "Or type the code", typed, { typed = it },
+                        keyboard = KeyboardOptions(imeAction = ImeAction.Search),
+                        onDone = KeyboardActions(onSearch = { vm.onCode(typed) }),
+                    )
                     SecondaryButton("Look Up", { vm.onCode(typed) }, enabled = typed.isNotBlank())
                 }
             }

@@ -10,8 +10,10 @@ import com.eventqr.core.user.UserAccount;
 import com.eventqr.core.user.UserAccountRepository;
 import com.eventqr.milestone.Milestone;
 import com.eventqr.milestone.MilestoneRepository;
+import com.eventqr.pause.EntryType;
 import com.eventqr.pause.PauseActivityEntry;
 import com.eventqr.pause.PauseActivityLogRepository;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -77,14 +79,17 @@ public class AttendeeTimelineBuilder {
         List<PauseActivityEntry> log = logs.findByRegistrationIdOrderByLogId(r.registrationId());
         Map<Long, String> names = users.findAllById(log.stream().map(PauseActivityEntry::getActorUserId).distinct().toList())
                 .stream().collect(Collectors.toMap(UserAccount::getUserId, UserAccount::getFullName));
+        Map<Long, Instant> pausedAt = log.stream()
+                .filter(x -> x.getEntryType() == EntryType.PAUSE && x.getPauseId() != null)
+                .collect(Collectors.toMap(PauseActivityEntry::getPauseId, PauseActivityEntry::getCreatedAt, (a, b) -> a));
         for (PauseActivityEntry e : log) {
             String who = names.get(e.getActorUserId());
-            String seconds = e.getActionDurationMs() == null ? "" : ", " + Math.round(e.getActionDurationMs() / 1000.0) + " s";
+            String took = e.getActionDurationMs() == null ? "" : ", took " + Math.round(e.getActionDurationMs() / 1000.0) + " s";
             TimelineItemDto item = switch (e.getEntryType()) {
                 case PAUSE -> new TimelineItemDto(e.getCreatedAt(), "PAUSE", "Paused", "Requested by attendee");
-                case PAUSE_CHECKED -> new TimelineItemDto(e.getCreatedAt(), "CHECK", "Pause checked", "Marshal " + who + seconds);
+                case PAUSE_CHECKED -> new TimelineItemDto(e.getCreatedAt(), "CHECK", "Pause checked", "Marshal " + who + took);
                 case RESUME -> new TimelineItemDto(e.getCreatedAt(), "RESUME", "Resumed",
-                        "Marshal " + who + ", " + e.getDetail() + seconds);
+                        "Marshal " + who + pausedFor(pausedAt.get(e.getPauseId()), e.getCreatedAt()) + took);
                 case WRONG_CODE -> new TimelineItemDto(e.getCreatedAt(), "WRONG_CODE", "Wrong code", "Marshal " + who);
                 case LOCKED_ATTEMPT -> new TimelineItemDto(e.getCreatedAt(), "FLAG", "Locked milestone attempt", e.getDetail());
                 case UNAUTHORIZED_RESUME -> new TimelineItemDto(e.getCreatedAt(), "FLAG", "Resume refused", e.getDetail());
@@ -102,5 +107,17 @@ public class AttendeeTimelineBuilder {
 
     static ApiException notFound() {
         return ApiException.notFound("REGISTRATION_NOT_FOUND", "This attendee does not exist.", "Refresh the list.");
+    }
+
+    /** ", paused 24 min" from the matching pause entry; empty when that entry is missing. */
+    static String pausedFor(Instant pausedAt, Instant resumedAt) {
+        if (pausedAt == null) {
+            return "";
+        }
+        long sec = Math.max(0, Duration.between(pausedAt, resumedAt).getSeconds());
+        String span = sec < 60 ? sec + " s"
+                : sec < 3600 ? sec / 60 + " min"
+                : sec / 3600 + " h " + (sec % 3600) / 60 + " min";
+        return ", paused " + span;
     }
 }

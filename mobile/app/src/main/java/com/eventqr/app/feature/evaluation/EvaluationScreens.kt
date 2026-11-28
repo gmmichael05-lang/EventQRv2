@@ -25,6 +25,9 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -109,6 +112,8 @@ fun EvaluationScreen(vm: EvaluationViewModel, eventId: Long, onBack: () -> Unit)
                     val state by vm.samples.state.collectAsStateWithLifecycle()
                     val drafts by vm.manual.collectAsStateWithLifecycle()
                     val size by vm.sampleSize.collectAsStateWithLifecycle()
+                    val entered by vm.entered.collectAsStateWithLifecycle()
+                    var confirmDraw by rememberSaveable { mutableStateOf(false) }
                     LoadedPage(state, androidx.compose.foundation.layout.PaddingValues(), vm.samples::refresh) { s ->
                         problem?.let { ProblemNotice(it) }
                         if (s.samples.isEmpty()) {
@@ -117,13 +122,22 @@ fun EvaluationScreen(vm: EvaluationViewModel, eventId: Long, onBack: () -> Unit)
                                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                     AppTextField("Sample size", size, vm::onSize, Modifier.weight(1f), enabled = s.eventEnded,
                                         keyboard = KeyboardOptions(keyboardType = KeyboardType.Number))
-                                    PrimaryButton("Draw", vm::draw, Modifier.weight(0.6f), enabled = s.eventEnded && (size.toIntOrNull() ?: 0) > 0, busy = busy)
+                                    PrimaryButton("Draw", { confirmDraw = true }, Modifier.weight(0.6f), enabled = s.eventEnded && (size.toIntOrNull() ?: 0) > 0, busy = busy)
                                 }
                                 Text(if (s.eventEnded) "Draws from ${s.attendedCount} attendees who attended. The sample can be drawn once."
                                     else "Available after the event.", color = Eq.Muted)
                             }
+                            if (confirmDraw) {
+                                AlertDialog(
+                                    onDismissRequest = { confirmDraw = false },
+                                    title = { Text("Draw $size attendees?") },
+                                    text = { Text("The sample is drawn once and cannot be redrawn.") },
+                                    confirmButton = { TextButton({ confirmDraw = false; vm.draw() }) { Text("Draw") } },
+                                    dismissButton = { TextButton({ confirmDraw = false }) { Text("Cancel") } },
+                                )
+                            }
                         } else {
-                            Notice("${s.entered} of ${s.samples.size} sampled attendees verified. Enter what your own records show; the system's values are hidden.")
+                            Notice("${entered.size} of ${s.samples.size} sampled attendees verified. Enter what your own records show; the system's values are hidden.")
                             AppCard {
                                 SectionTitle("Milestones of this event")
                                 s.milestones.forEach { Text("${it.name} · ${it.weightPct}%") }
@@ -183,9 +197,15 @@ fun EvaluationScreen(vm: EvaluationViewModel, eventId: Long, onBack: () -> Unit)
                                 Row { SectionTitle("Relay test accounts"); Box(Modifier.weight(1f)); Text("${marked.size} marked", color = Eq.Muted) }
                                 Text("Mark the registrations used for the scripted relay tests before testing.", color = Eq.Muted)
                                 people.forEach { p ->
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                    val on = marked.any { it.registrationId == p.registrationId }
+                                    // The whole row toggles, so the name is the switch's label for screen readers too.
+                                    Row(
+                                        Modifier.fillMaxWidth().toggleable(on, enabled = !busy, role = Role.Switch) { vm.toggleAccount(p.registrationId, it) }
+                                            .padding(vertical = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
                                         Text(p.attendeeName, Modifier.weight(1f))
-                                        Switch(marked.any { it.registrationId == p.registrationId }, { on -> vm.toggleAccount(p.registrationId, on) }, enabled = !busy)
+                                        Switch(on, null, enabled = !busy)
                                     }
                                 }
                             }
@@ -253,8 +273,8 @@ fun FeedbackScreen(vm: FeedbackViewModel, onBack: () -> Unit) {
             }
             Notice("${d.eventName}: tell us how useful and easy the milestone feature was. Rate each statement from 1 to 5.")
             AppCard {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(s.consent, vm::consent)
+                Row(Modifier.fillMaxWidth().toggleable(s.consent, role = Role.Checkbox, onValueChange = vm::consent), verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(s.consent, null)
                     Text("I agree to take part in this evaluation and allow my answers to be used for the study.")
                 }
             }
