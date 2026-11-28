@@ -46,8 +46,10 @@ class EvaluationController {
     }
 
     @GetMapping("/baseline")
-    BaselineDto baseline(@PathVariable Long eventId, @AuthenticationPrincipal CurrentUser user) {
-        return baselines.get(eventId, user);
+    /** 204 when no baseline was recorded yet. */
+    ResponseEntity<BaselineDto> baseline(@PathVariable Long eventId, @AuthenticationPrincipal CurrentUser user) {
+        BaselineDto b = baselines.get(eventId, user);
+        return b == null ? ResponseEntity.noContent().build() : ResponseEntity.ok(b);
     }
 
     @PutMapping("/baseline")

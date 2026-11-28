@@ -24,6 +24,7 @@ class EvaluationApiTest extends ExtensionTest {
 
     @Test
     void baselineIsSavedAndValidated() throws Exception {
+        get(url("baseline"), "org@x.com").andExpect(status().isNoContent());
         put(url("baseline"), "org@x.com", Map.of("verificationMethod", "", "certificateBasis", "x", "timeSpentMin", 5))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.fieldErrors.verificationMethod").exists());
         put(url("baseline"), "org@x.com", Map.of("verificationMethod", "Paper checklist", "certificateBasis", "Attendance only",
