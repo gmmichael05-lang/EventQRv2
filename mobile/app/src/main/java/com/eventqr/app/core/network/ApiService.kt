@@ -33,6 +33,9 @@ interface ApiService {
     @GET("events/{id}/registrations")
     suspend fun registrations(@Path("id") eventId: Long): List<AttendeeDto>
 
+    @GET("me/registrations")
+    suspend fun myRegistrations(): List<RegistrationDto>
+
     @GET("registrations/{id}/qr")
     suspend fun qr(@Path("id") registrationId: Long): QrDto
 

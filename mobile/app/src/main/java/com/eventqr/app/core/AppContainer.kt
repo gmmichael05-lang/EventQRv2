@@ -3,6 +3,7 @@ package com.eventqr.app.core
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.eventqr.app.core.network.ApiService
 import com.eventqr.app.core.network.AuthInterceptor
+import com.eventqr.app.core.network.ExtensionApi
 import com.eventqr.app.core.network.eventQrJson
 import com.eventqr.app.core.session.SessionStorage
 import com.eventqr.app.core.session.SessionStore
@@ -21,12 +22,14 @@ class AppContainer(baseUrl: String, storage: SessionStorage) {
         .addInterceptor(AuthInterceptor(session))
         .build()
 
-    val api: ApiService = Retrofit.Builder()
+    private val retrofit = Retrofit.Builder()
         .baseUrl(baseUrl)
         .client(http)
         .addConverterFactory(eventQrJson.asConverterFactory("application/json".toMediaType()))
         .build()
-        .create(ApiService::class.java)
+
+    val api: ApiService = retrofit.create(ApiService::class.java)
+    val ext: ExtensionApi = retrofit.create(ExtensionApi::class.java)
 }
 
 val LocalContainer = staticCompositionLocalOf<AppContainer> { error("No container") }
