@@ -49,7 +49,9 @@ class DashboardApiTest extends ExtensionTest {
     void csvHasOneRowPerAttendeeAndNoFormulas() throws Exception {
         jdbc.update("update eventqr.user_account set full_name = '=HYPERLINK(\"x\")' where user_id = ?", attendee2);
         String csv = get("/events/" + event + "/milestone-report?format=csv", "org@x.com").andExpect(status().isOk())
-                .andReturn().getResponse().getContentAsString();
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        assertThat(csv).startsWith("﻿");
+        csv = csv.substring(1);
         String[] lines = csv.strip().split("\r?\n");
         assertThat(lines[0]).startsWith("Attendee ID,Attendee name,Participation status")
                 .contains("Attend opening keynote").contains("Progress %").contains("Organizer manual check");

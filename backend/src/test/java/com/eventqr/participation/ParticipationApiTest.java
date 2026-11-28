@@ -123,7 +123,7 @@ class ParticipationApiTest extends ExtensionTest {
                 .andExpect(jsonPath("$[0].progressPct").value(20))
                 .andExpect(jsonPath("$[1].status").value("NOT_STARTED"));
         get("/events/" + event + "/progress?status=NOT_STARTED", "org@x.com").andExpect(jsonPath("$.length()").value(1));
-        get("/events/" + event + "/progress?q=b%40x", "org@x.com").andExpect(jsonPath("$.length()").value(1));
+        get("/events/" + event + "/progress?q=b@x", "org@x.com").andExpect(jsonPath("$.length()").value(1));
         get("/events/" + event + "/progress", "org2@x.com").andExpect(status().isForbidden());
     }
 

@@ -25,6 +25,9 @@ spring:
 server:
   error.include-message: never
   shutdown: graceful
+springdoc:
+  api-docs.enabled: ${EVENTQR_API_DOCS:false}
+  swagger-ui.enabled: ${EVENTQR_API_DOCS:false}
 eventqr:
   jwt:
     secret: ${JWT_SECRET}
