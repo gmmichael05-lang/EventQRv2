@@ -9,6 +9,7 @@ import com.eventqr.app.core.network.PauseCheckDto
 import com.eventqr.app.core.network.RecentActionDto
 import com.eventqr.app.core.network.ResumeRequest
 import com.eventqr.app.core.network.ResumeResultDto
+import com.eventqr.app.core.network.SecretCodeStatusDto
 import com.eventqr.app.core.ui.Loader
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,13 +38,16 @@ class MarshalModeViewModel(
     private val exit: suspend (LookupRequest) -> ApiResult<*>,
     loadRecent: suspend () -> ApiResult<List<RecentActionDto>>,
     private val now: () -> Long = System::currentTimeMillis,
+    loadCode: suspend () -> ApiResult<SecretCodeStatusDto> = { ApiResult.Ok(SecretCodeStatusDto(codeSet = false)) },
 ) : ViewModel() {
     private val mutable = MutableStateFlow(MarshalUiState())
     val state = mutable.asStateFlow()
     val recent = Loader(viewModelScope, loadRecent)
+    val code = Loader(viewModelScope, loadCode)
 
     init {
         recent.refresh()
+        code.refresh()
     }
 
     /** The camera repeats a code on many frames; only the first one while scanning is used. */

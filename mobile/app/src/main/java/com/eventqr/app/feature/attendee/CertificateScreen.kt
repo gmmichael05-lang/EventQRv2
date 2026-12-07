@@ -36,7 +36,7 @@ import com.eventqr.app.core.ui.StatusChip
 import com.eventqr.app.core.ui.Tone
 import com.eventqr.app.core.ui.dateText
 
-class CertificateViewModel(load: suspend () -> ApiResult<CertificateDto>) : ViewModel() {
+class CertificateViewModel(load: suspend () -> ApiResult<List<CertificateDto>>) : ViewModel() {
     val certificate = Loader(viewModelScope, load)
 
     init {
@@ -56,21 +56,26 @@ fun CertificateTypeChip(type: String) = when (type) {
 fun CertificateScreen(vm: CertificateViewModel, onBack: () -> Unit) {
     val state by vm.certificate.state.collectAsStateWithLifecycle()
     AppScaffold("Certificate", onBack) { padding ->
-        LoadedPage(state, padding, vm.certificate::refresh) { c ->
-            Surface(Modifier.fillMaxWidth(), RoundedCornerShape(16.dp), Color.White, border = BorderStroke(2.dp, Eq.Violet)) {
-                Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
-                    Icon(Icons.Outlined.WorkspacePremium, null, Modifier.size(56.dp), tint = Eq.Violet)
-                    Text(
-                        "Certificate of ${c.certificateType.lowercase().replaceFirstChar { it.uppercase() }}",
-                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
-                    )
-                    CertificateTypeChip(c.certificateType)
-                    Text("Awarded to", color = Eq.Muted)
-                    Text(c.attendeeName, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                    Text("${c.eventName}\n${c.venue}\n${dateText(c.eventDate)}", textAlign = TextAlign.Center)
-                    Text("No. ${c.certificateNo}", color = Eq.Muted, style = MaterialTheme.typography.bodySmall)
-                }
-            }
+        LoadedPage(state, padding, vm.certificate::refresh) { all ->
+            all.forEach { c -> CertificateCard(c) }
+        }
+    }
+}
+
+@Composable
+private fun CertificateCard(c: CertificateDto) {
+    Surface(Modifier.fillMaxWidth(), RoundedCornerShape(16.dp), Color.White, border = BorderStroke(2.dp, Eq.Violet)) {
+        Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
+            Icon(Icons.Outlined.WorkspacePremium, null, Modifier.size(56.dp), tint = Eq.Violet)
+            Text(
+                "Certificate of ${c.certificateType.lowercase().replaceFirstChar { it.uppercase() }}",
+                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+            )
+            CertificateTypeChip(c.certificateType)
+            Text("Awarded to", color = Eq.Muted)
+            Text(c.attendeeName, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Text("${c.eventName}\n${c.venue}\n${dateText(c.eventDate)}", textAlign = TextAlign.Center)
+            Text("No. ${c.certificateNo}", color = Eq.Muted, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

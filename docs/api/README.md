@@ -66,7 +66,7 @@ While the local server runs, the same contract is browsable at http://localhost:
 - **Pause:** 201 = paused now; 200 = already paused (same body).
 - **Quiz builder:** `questions: [{questionText, choices: [2-6 strings], correctAnswer: one of the choices, points}]`.
   The server computes `maxScore`.
-- **Certificate rules:** `{participationThresholdPct: 1-99 or null, excellenceRequiresCompletion: true,
+- **Certificate rules:** `{participationThresholdPct: 1-99 or null, excellenceRequiresCompletion: false by default,
   minScores: [{milestoneId, minScorePct: 0-100 or null}]}`. Only graded milestones take a minimum score.
 - **Questionnaire answer:** `{consent: true, ratings: {"<itemId>": 1-5}}` for all six items.
 - **Report and metrics export** return a file (`text/csv` or `application/pdf`) with a `Content-Disposition` name.

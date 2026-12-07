@@ -125,8 +125,8 @@ class MilestoneSampleData {
 
     private void code(Long eventId, Long by) {
         if (eventCode != null && eventCode.matches("[A-Za-z0-9]{6,12}")) {
-            jdbc.update("insert into eventqr.event_secret_code(event_id, code_hash, is_active, set_by, set_at) "
-                    + "values (?,?,true,?,now())", eventId, encoder.encode(eventCode), by);
+            jdbc.update("insert into eventqr.event_secret_code(event_id, code_hash, code_plain, is_active, set_by, set_at) "
+                    + "values (?,?,?,true,?,now())", eventId, encoder.encode(eventCode), eventCode, by);
         }
     }
 

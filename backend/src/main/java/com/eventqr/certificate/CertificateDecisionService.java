@@ -181,7 +181,11 @@ public class CertificateDecisionService {
             Long attendeeId = registrations.require(d.getRegistrationId()).attendeeId();
             boolean ok;
             try {
-                ok = Boolean.TRUE.equals(newTx.execute(s -> adapter.send(attendeeId, eventId, d.getCertificateType()).ok()));
+                ok = true;
+                for (CertificateType type : d.getCertificateType().earned(d.getProgressPct())) {
+                    boolean one = Boolean.TRUE.equals(newTx.execute(s -> adapter.send(attendeeId, eventId, type).ok()));
+                    ok = ok && one;
+                }
             } catch (RuntimeException e) {
                 // A failure inside the existing generation can mark its transaction for rollback.
                 ok = false;

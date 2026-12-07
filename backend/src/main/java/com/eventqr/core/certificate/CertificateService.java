@@ -15,7 +15,9 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.Year;
 import java.time.ZoneOffset;
+import java.util.Comparator;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Locale;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
@@ -26,6 +28,8 @@ class CertificateService implements ExistingCertificateGeneration {
     record CertificateDto(String certificateNo, String certificateType, String eventName, String venue,
                           Instant eventDate, String attendeeName, Instant issuedAt) {
     }
+
+    private static final List<String> RANK = List.of("EXCELLENCE", "COMPLETION", "PARTICIPATION", "ATTENDANCE");
 
     private final CertificateRepository certificates;
     private final EventRegistrationRepository registrations;
@@ -49,14 +53,26 @@ class CertificateService implements ExistingCertificateGeneration {
         this.clock = clock;
     }
 
+    /** The highest certificate the attendee holds. */
     @Transactional
     CertificateDto get(Long registrationId, CurrentUser user) {
+        return list(registrationId, user).get(0);
+    }
+
+    /** Every certificate the attendee holds for the event, highest first. */
+    @Transactional
+    List<CertificateDto> list(Long registrationId, CurrentUser user) {
         EventRegistration registration = registrationService.requireOwn(registrationId, user);
         EventInfo event = events.require(registration.getEventId());
-        Certificate certificate = certificates.findByRegistrationId(registrationId)
-                .orElseGet(() -> issueAttendance(registration, event));
-        return new CertificateDto(certificate.getCertificateNo(), certificate.getCertificateType(),
-                event.eventName(), event.venue(), event.startsAt(), user.fullName(), certificate.getIssuedAt());
+        List<Certificate> held = certificates.findByRegistrationIdOrderByIssuedAtAscCertificateIdAsc(registrationId);
+        if (held.isEmpty()) {
+            held = List.of(issueAttendance(registration, event));
+        }
+        return held.stream()
+                .sorted(Comparator.comparingInt(c -> RANK.indexOf(c.getCertificateType())))
+                .map(c -> new CertificateDto(c.getCertificateNo(), c.getCertificateType(), event.eventName(),
+                        event.venue(), event.startsAt(), user.fullName(), c.getIssuedAt()))
+                .toList();
     }
 
     private Certificate issueAttendance(EventRegistration registration, EventInfo event) {
@@ -87,7 +103,7 @@ class CertificateService implements ExistingCertificateGeneration {
 
     private Certificate issue(Long registrationId, String type) {
         registrations.lock(registrationId);
-        return certificates.findByRegistrationId(registrationId).orElseGet(() -> {
+        return certificates.findByRegistrationIdAndCertificateType(registrationId, type).orElseGet(() -> {
             byte[] bytes = new byte[5];
             random.nextBytes(bytes);
             Instant now = clock.instant();

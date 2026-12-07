@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -54,6 +55,7 @@ import com.eventqr.app.core.ui.timeText
 fun MarshalModeScreen(vm: MarshalModeViewModel, eventName: String, onBack: () -> Unit) {
     val s by vm.state.collectAsStateWithLifecycle()
     val recent by vm.recent.state.collectAsStateWithLifecycle()
+    val eventCode by vm.code.state.collectAsStateWithLifecycle()
     var typed by rememberSaveable { mutableStateOf("") }
     var askedForCamera by rememberSaveable { mutableStateOf(false) }
     val a = s.attendee
@@ -114,6 +116,16 @@ fun MarshalModeScreen(vm: MarshalModeViewModel, eventName: String, onBack: () ->
                     SectionTitle("Check an attendee at the exit")
                     Text("Scan the attendee's QR credential to confirm their pause, resume them, or log their exit. " +
                         "Your scan time is recorded for marshal-time reports.", color = Eq.Muted)
+                }
+                AppCard {
+                    SectionTitle("Event code")
+                    val c = eventCode.data?.code
+                    if (c != null) {
+                        Text(c, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+                        Text("Use this code to resume an attendee.", color = Eq.Muted)
+                    } else {
+                        Text(if (eventCode.data?.codeSet == true) "The organizer needs to set a new code to show it here." else "The organizer has not set the event code yet.", color = Eq.Muted)
+                    }
                 }
                 QrScannerView(vm::onCode, askedForCamera, { askedForCamera = true })
                 AppCard {

@@ -73,6 +73,24 @@
             }
           }
         }
+      },
+      "delete" : {
+        "tags" : [ "event-controller" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "No Content"
+          }
+        }
       }
     },
     "/events/{eventId}/secret-code" : {
@@ -158,7 +176,7 @@
       },
       "delete" : {
         "tags" : [ "milestone-controller" ],
-        "operationId" : "delete",
+        "operationId" : "delete_1",
         "parameters" : [ {
           "name" : "eventId",
           "in" : "path",
@@ -1406,6 +1424,36 @@
         }
       }
     },
+    "/registrations/{registrationId}/certificates" : {
+      "get" : {
+        "tags" : [ "certificate-controller" ],
+        "operationId" : "list_5",
+        "parameters" : [ {
+          "name" : "registrationId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/CertificateDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/registrations/{registrationId}/certificate" : {
       "get" : {
         "tags" : [ "certificate-controller" ],
@@ -1554,6 +1602,33 @@
       "get" : {
         "tags" : [ "secret-code-controller" ],
         "operationId" : "status",
+        "parameters" : [ {
+          "name" : "eventId",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/SecretCodeStatusDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events/{eventId}/secret-code/current" : {
+      "get" : {
+        "tags" : [ "secret-code-controller" ],
+        "operationId" : "current",
         "parameters" : [ {
           "name" : "eventId",
           "in" : "path",
@@ -3205,6 +3280,9 @@
           "lastChangedAt" : {
             "type" : "string",
             "format" : "date-time"
+          },
+          "code" : {
+            "type" : "string"
           }
         }
       },

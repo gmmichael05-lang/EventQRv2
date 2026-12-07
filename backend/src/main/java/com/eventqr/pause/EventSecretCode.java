@@ -16,6 +16,7 @@ public class EventSecretCode {
     private Long codeId;
     private Long eventId;
     private String codeHash;
+    private String codePlain;
     @Column(name = "is_active")
     private boolean active;
     private Long setBy;
@@ -25,9 +26,10 @@ public class EventSecretCode {
     protected EventSecretCode() {
     }
 
-    EventSecretCode(Long eventId, String codeHash, Long setBy, Instant setAt) {
+    EventSecretCode(Long eventId, String codeHash, String codePlain, Long setBy, Instant setAt) {
         this.eventId = eventId;
         this.codeHash = codeHash;
+        this.codePlain = codePlain;
         this.active = true;
         this.setBy = setBy;
         this.setAt = setAt;
@@ -40,6 +42,10 @@ public class EventSecretCode {
 
     String getCodeHash() {
         return codeHash;
+    }
+
+    String getCodePlain() {
+        return codePlain;
     }
 
     Instant getSetAt() {

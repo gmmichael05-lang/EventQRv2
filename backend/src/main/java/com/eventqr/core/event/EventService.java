@@ -27,14 +27,16 @@ public class EventService implements EventReader {
     private final EventRegistrationRepository registrations;
     private final ScanPurposeRepository purposes;
     private final ObjectProvider<ScheduleChangeGuard> guards;
+    private final EventRemoval removal;
     private final Clock clock;
 
     EventService(EventRepository events, EventRegistrationRepository registrations, ScanPurposeRepository purposes,
-                 ObjectProvider<ScheduleChangeGuard> guards, Clock clock) {
+                 ObjectProvider<ScheduleChangeGuard> guards, EventRemoval removal, Clock clock) {
         this.events = events;
         this.registrations = registrations;
         this.purposes = purposes;
         this.guards = guards;
+        this.removal = removal;
         this.clock = clock;
     }
 
@@ -96,6 +98,16 @@ public class EventService implements EventReader {
         apply(event, req);
         guards.forEach(g -> g.check(eventId, req.startsAt(), req.endsAt()));
         return EventDto.of(event, now, null);
+    }
+
+    @Transactional
+    void delete(Long eventId, CurrentUser user) {
+        EventInfo info = find(eventId).info();
+        if (!info.organizerId().equals(user.userId())) {
+            throw ApiException.forbidden("ACCESS_DENIED", "Only the organizer of this event can do this.",
+                    "Ask the event's organizer.");
+        }
+        removal.remove(eventId);
     }
 
     private static void apply(Event event, EventRequest req) {

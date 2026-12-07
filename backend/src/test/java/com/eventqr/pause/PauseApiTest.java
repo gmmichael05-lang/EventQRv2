@@ -193,6 +193,11 @@ class PauseApiTest extends ExtensionTest {
                 .andExpect(status().isForbidden());
         assertThat(count("select count(*) from eventqr.event_secret_code where is_active")).isEqualTo(1);
         assertThat(count("select count(*) from eventqr.event_secret_code where code_hash like '%Gate2026%'")).isZero();
+        // Forgotten code: the organizer and the event's marshals can read the current one; attendees cannot.
+        get("/events/" + event + "/secret-code/status", "org@x.com").andExpect(jsonPath("$.code").value(generated));
+        get("/events/" + event + "/secret-code/current", "marshal@x.com").andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value(generated));
+        get("/events/" + event + "/secret-code/current", "a@x.com").andExpect(status().isForbidden());
         assertThat(logCount("CODE_CHANGED", "ACCEPTED")).isEqualTo(2);
         pause("a@x.com");
         resume("marshal@x.com", registration, "Gate2026").andExpect(jsonPath("$.code").value("WRONG_CODE"));

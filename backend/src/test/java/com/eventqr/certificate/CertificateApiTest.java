@@ -72,7 +72,8 @@ class CertificateApiTest extends ExtensionTest {
                 "minScores", List.of(Map.of("milestoneId", graded, "minScorePct", 80)))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.participationThresholdPct").value(40))
                 .andExpect(jsonPath("$.gradedMilestones[0].minScorePct").value(80));
-        get(url, "org@x.com").andExpect(jsonPath("$.excellenceRequiresCompletion").value(true));
+        // Acing the graded milestones alone earns Excellence unless the organizer asks for full completion too.
+        get(url, "org@x.com").andExpect(jsonPath("$.excellenceRequiresCompletion").value(false));
         put("/events/" + event + "/certificate-rules", "org@x.com", Map.of("minScores", List.of()))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("EVENT_STARTED"));
         get(url, "a@x.com").andExpect(status().isForbidden());
@@ -129,7 +130,26 @@ class CertificateApiTest extends ExtensionTest {
         doCallRealMethod().when(generation).send(anyLong(), anyLong(), any());
         post("/events/" + event + "/certificate-decisions/retry", "org@x.com", Map.of())
                 .andExpect(jsonPath("$.sent").value(4)).andExpect(jsonPath("$.failed").value(0));
-        assertThat(count("select count(*) from eventqr.certificate")).isEqualTo(4);
+        // Certificates are cumulative: each attendee holds every type up to the decided one.
+        assertThat(count("select count(*) from eventqr.certificate")).isEqualTo(8);
+        get("/registrations/" + registration + "/certificates", "a@x.com").andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(3))
+                .andExpect(jsonPath("$[0].certificateType").value("COMPLETION"))
+                .andExpect(jsonPath("$[1].certificateType").value("PARTICIPATION"))
+                .andExpect(jsonPath("$[2].certificateType").value("ATTENDANCE"));
+    }
+
+    @Test
+    void organizerRemovesAnEventWithAllItsData() throws Exception {
+        sixAttendees();
+        clock.advance(HOUR.multipliedBy(2));
+        post("/events/" + event + "/certificate-decisions/finalize", "org@x.com", Map.of()).andExpect(status().isOk());
+        delete("/events/" + event, "a@x.com").andExpect(status().isForbidden());
+        delete("/events/" + event, "org@x.com").andExpect(status().isNoContent());
+        assertThat(count("select count(*) from eventqr.event where event_id = " + event)).isZero();
+        assertThat(count("select count(*) from eventqr.certificate")).isZero();
+        assertThat(count("select count(*) from eventqr.event_registration")).isZero();
+        get("/events/" + event, "org@x.com").andExpect(status().isNotFound());
     }
 
     @Test

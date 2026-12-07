@@ -110,7 +110,13 @@ fun SecretCodeScreen(vm: SecretCodeViewModel, onBack: () -> Unit) {
                     if (s.codeSet) StatusChip("Code set", Tone.GREEN) else StatusChip("Not set", Tone.AMBER)
                 }
                 s.lastChangedAt?.let { Text("Last changed ${dateTimeText(it)}") }
-                IconLine(Icons.Outlined.Lock, "The code is never shown here. Marshals use it to resume attendees.")
+                if (s.code != null) {
+                    Text("Current code", color = Eq.Muted)
+                    Text(s.code, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+                } else if (s.codeSet) {
+                    Text("This code was set before it could be shown. Set a new code to see it here.", color = Eq.Muted)
+                }
+                IconLine(Icons.Outlined.Lock, "Marshals of this event can see this code too, and use it to resume attendees.")
             }
             f.problem?.let { ProblemNotice(it) }
             AppCard {
@@ -130,7 +136,7 @@ fun SecretCodeScreen(vm: SecretCodeViewModel, onBack: () -> Unit) {
             title = { Text("New event code") },
             text = {
                 androidx.compose.foundation.layout.Column {
-                    Text("Tell the marshals this code. It will not be shown again.")
+                    Text("Tell the marshals this code. It also stays visible on this screen and in Marshal Mode.")
                     Text(code, style = MaterialTheme.typography.headlineMedium, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
                 }
             },

@@ -133,6 +133,13 @@ object PreviewData {
     val certificate = CertificateDto("EQR-2026-FF42A400A4", "EXCELLENCE", "Hackathon Finals", "Engineering Lab",
         hours(-35), "John Doe", hours(-20))
 
+    val certificates = listOf(
+        certificate,
+        CertificateDto("EQR-2026-FF42A400A5", "COMPLETION", "Hackathon Finals", "Engineering Lab", hours(-35), "John Doe", hours(-20)),
+        CertificateDto("EQR-2026-FF42A400A6", "PARTICIPATION", "Hackathon Finals", "Engineering Lab", hours(-35), "John Doe", hours(-20)),
+        CertificateDto("EQR-2026-FF42A400A7", "ATTENDANCE", "Hackathon Finals", "Engineering Lab", hours(-35), "John Doe", hours(-20)),
+    )
+
     val tamItems = listOf(
         ItemDto(1, "PERCEIVED_USEFULNESS", "The milestone feature helps me get more out of the event."),
         ItemDto(2, "PERCEIVED_USEFULNESS", "Using milestones makes the event more effective."),
@@ -187,7 +194,7 @@ object PreviewData {
         AttendeeDto(8, 20, "Alex Reyes", "alex@eventqr.test"),
         AttendeeDto(9, 21, "Paolo Rivera", "paolo@eventqr.test"),
     )
-    val codeStatus = SecretCodeStatusDto(codeSet = true, lastChangedAt = hours(-20))
+    val codeStatus = SecretCodeStatusDto(codeSet = true, lastChangedAt = hours(-20), code = "K7M2QX")
     val rules = CertificateRuleDto(participationThresholdPct = 40, excellenceRequiresCompletion = true,
         gradedMilestones = listOf(GradedMilestoneDto(12, "Tech Trivia Quiz", maxScore = 10, minScorePct = 80)))
 

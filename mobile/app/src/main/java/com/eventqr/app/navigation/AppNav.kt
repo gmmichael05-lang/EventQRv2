@@ -168,6 +168,7 @@ private fun SignedIn(nav: NavHostController, container: AppContainer, user: User
                             }
                         },
                         register = { apiCall { api.register(id) } },
+                        remove = { apiCall { api.deleteEvent(id) } },
                     )
                 }, user,
                 EventLinks(
@@ -211,7 +212,7 @@ private fun SignedIn(nav: NavHostController, container: AppContainer, user: User
             ScanScreen(vm { ScanViewModel({ apiCall { api.purposes(id) } }) { apiCall { api.scan(id, it) } } }, back)
         }
         composable("qr/{id}", idArg) { entry -> QrCredentialScreen(vm { val id = entry.id(); QrCredentialViewModel { apiCall { api.qr(id) } } }, back) }
-        composable("certificate/{id}", idArg) { entry -> CertificateScreen(vm { val id = entry.id(); CertificateViewModel { apiCall { api.certificate(id) } } }, back) }
+        composable("certificate/{id}", idArg) { entry -> CertificateScreen(vm { val id = entry.id(); CertificateViewModel { apiCall { api.certificates(id) } } }, back) }
 
         // ---- Module 1: organizer setup
         composable("milestone-settings/{id}", idArg) { entry ->
@@ -298,6 +299,7 @@ private fun SignedIn(nav: NavHostController, container: AppContainer, user: User
                         resume = { apiCall { ext.resume(id, it) } },
                         exit = { r: LookupRequest -> apiCall { ext.exitWithoutPause(id, r) } },
                         loadRecent = { apiCall { ext.recentActions(id) } },
+                        loadCode = { apiCall { ext.currentSecretCode(id) } },
                     )
                 },
                 eventName = entry.text("name"), onBack = back,

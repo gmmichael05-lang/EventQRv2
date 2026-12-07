@@ -52,6 +52,7 @@ interface ExtensionApi {
     @POST("marshal/events/{id}/resumes") suspend fun resume(@Path("id") eventId: Long, @Body body: ResumeRequest): ResumeResultDto
     @POST("marshal/events/{id}/exit-without-pause") suspend fun exitWithoutPause(@Path("id") eventId: Long, @Body body: LookupRequest): Response<Unit>
     @GET("marshal/events/{id}/recent") suspend fun recentActions(@Path("id") eventId: Long): List<RecentActionDto>
+    @GET("events/{id}/secret-code/current") suspend fun currentSecretCode(@Path("id") eventId: Long): SecretCodeStatusDto
     @GET("events/{id}/secret-code/status") suspend fun secretCodeStatus(@Path("id") eventId: Long): SecretCodeStatusDto
     @PUT("events/{id}/secret-code") suspend fun setSecretCode(@Path("id") eventId: Long, @Body body: SetCodeRequest): SetCodeResponse
     @POST("events/{id}/secret-code/generate") suspend fun generateSecretCode(@Path("id") eventId: Long): SetCodeResponse

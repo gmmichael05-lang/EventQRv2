@@ -64,8 +64,8 @@ class CertificateRuleService {
         List<MinScore> minScores = req.minScores() == null ? List.of() : req.minScores();
         validator.validate(req.participationThresholdPct(), minScores, graded);
         CertificateRule rule = rules.findByEventId(eventId).orElseGet(() -> new CertificateRule(eventId));
-        rule.update(req.participationThresholdPct(), req.excellenceRequiresCompletion() == null
-                || req.excellenceRequiresCompletion(), user.userId(), clock.instant());
+        rule.update(req.participationThresholdPct(), Boolean.TRUE.equals(req.excellenceRequiresCompletion()),
+                user.userId(), clock.instant());
         rules.save(rule);
         for (MinScore s : minScores) {
             graded.stream().filter(m -> m.getMilestoneId().equals(s.milestoneId())).findFirst()

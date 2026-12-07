@@ -170,7 +170,7 @@ data class AttendeeRowDto(
 @Serializable
 data class CertificateRuleDto(
     val participationThresholdPct: Int? = null,
-    val excellenceRequiresCompletion: Boolean = true,
+    val excellenceRequiresCompletion: Boolean = false,
     val gradedMilestones: List<GradedMilestoneDto> = emptyList(),
     val editable: Boolean = true,
 )
@@ -225,7 +225,7 @@ data class AttendeePauseStatusDto(
 @Serializable data class PauseCheckDto(val pauseId: Long, val checkedAt: ApiInstant)
 @Serializable data class ResumeResultDto(val status: ParticipationState, val pausedDurationSec: Long)
 @Serializable data class RecentActionDto(val attendeeName: String? = null, val entryType: EntryType, val result: LogResult, val createdAt: ApiInstant)
-@Serializable data class SecretCodeStatusDto(val codeSet: Boolean, val lastChangedAt: ApiInstant? = null)
+@Serializable data class SecretCodeStatusDto(val codeSet: Boolean, val lastChangedAt: ApiInstant? = null, val code: String? = null)
 @Serializable data class SetCodeRequest(val code: String, val confirm: String)
 @Serializable data class SetCodeResponse(val code: String, val changedAt: ApiInstant)
 

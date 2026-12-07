@@ -15,7 +15,7 @@ public class CertificateRule {
     private Long ruleId;
     private Long eventId;
     private Integer participationThresholdPct;
-    private boolean excellenceRequiresCompletion = true;
+    private boolean excellenceRequiresCompletion = false;
     private Long updatedBy;
     private Instant updatedAt;
 

@@ -15,7 +15,12 @@ import androidx.compose.material.icons.outlined.Rule
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.WorkspacePremium
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
@@ -47,11 +52,17 @@ import com.eventqr.app.core.ui.SectionTitle
 /** Event plus what the signed-in role needs to build its menu. */
 data class EventDetails(val event: EventDto, val milestones: SettingDto? = null, val marshal: Boolean = false)
 
-class EventDetailsViewModel(load: suspend () -> ApiResult<EventDetails>, private val register: suspend () -> ApiResult<*>) : ViewModel() {
+class EventDetailsViewModel(
+    load: suspend () -> ApiResult<EventDetails>,
+    private val register: suspend () -> ApiResult<*>,
+    private val remove: suspend () -> ApiResult<*> = { ApiResult.Ok(Unit) },
+) : ViewModel() {
     val details = Loader(viewModelScope, load)
     val action = ActionRunner(viewModelScope)
 
     fun register() = action.run({ register.invoke() }) { details.refresh() }
+
+    fun delete(onDeleted: () -> Unit) = action.run({ remove.invoke() }) { onDeleted() }
 }
 
 /** Every place Event Details can lead to. */
@@ -84,6 +95,7 @@ fun EventDetailsScreen(vm: EventDetailsViewModel, user: UserDto, links: EventLin
     val state by vm.details.state.collectAsStateWithLifecycle()
     val busy by vm.action.busy.collectAsStateWithLifecycle()
     val problem by vm.action.problem.collectAsStateWithLifecycle()
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     LifecycleResumeEffect(Unit) {
         vm.details.refresh()
         onPauseOrDispose { }
@@ -124,6 +136,7 @@ fun EventDetailsScreen(vm: EventDetailsViewModel, user: UserDto, links: EventLin
                     SecondaryButton("Staff", links.staff)
                     SecondaryButton("Scan Purposes", links.purposes)
                     SecondaryButton("Edit Event", links.edit, enabled = e.phase == Phase.UPCOMING)
+                    SecondaryButton("Delete Event", { confirmDelete = true }, enabled = !busy)
                     SectionTitle("Milestone verification")
                     val m = d.milestones
                     HubRow(Icons.Outlined.Flag, "Milestone Settings", if (m?.milestonesEnabled == true) "Enabled · ${m.totalWeight}% assigned" else "Disabled") { links.milestoneSettings() }
@@ -144,6 +157,15 @@ fun EventDetailsScreen(vm: EventDetailsViewModel, user: UserDto, links: EventLin
                 }
             }
         }
+    }
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text("Delete this event?") },
+            text = { Text("The event, its registrations, attendance, milestones and certificates are removed for good. This cannot be undone.") },
+            confirmButton = { TextButton({ confirmDelete = false; vm.delete(onBack) }) { Text("Delete") } },
+            dismissButton = { TextButton({ confirmDelete = false }) { Text("Cancel") } },
+        )
     }
 }
 

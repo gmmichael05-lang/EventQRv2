@@ -69,7 +69,7 @@ import kotlinx.coroutines.flow.update
 
 // ---- Certificate Rules (UC-M07)
 
-data class RulesForm(val threshold: String = "", val requireCompletion: Boolean = true, val minScores: Map<Long, String> = emptyMap(),
+data class RulesForm(val threshold: String = "", val requireCompletion: Boolean = false, val minScores: Map<Long, String> = emptyMap(),
                      val errors: Map<String, String> = emptyMap(), val saved: Boolean = false)
 
 class CertificateRulesViewModel(load: suspend () -> ApiResult<CertificateRuleDto>, private val save: suspend (CertificateRuleRequest) -> ApiResult<CertificateRuleDto>) : ViewModel() {

@@ -42,6 +42,12 @@ interface ApiService {
     @GET("registrations/{id}/certificate")
     suspend fun certificate(@Path("id") registrationId: Long): CertificateDto
 
+    @GET("registrations/{id}/certificates")
+    suspend fun certificates(@Path("id") registrationId: Long): List<CertificateDto>
+
+    @DELETE("events/{id}")
+    suspend fun deleteEvent(@Path("id") eventId: Long)
+
     @GET("events/{id}/staff")
     suspend fun staff(@Path("id") eventId: Long): List<StaffDto>
 

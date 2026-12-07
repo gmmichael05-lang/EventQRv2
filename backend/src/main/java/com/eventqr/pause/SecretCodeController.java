@@ -29,6 +29,11 @@ class SecretCodeController {
         return service.status(eventId, user);
     }
 
+    @GetMapping("/current")
+    SecretCodeStatusDto current(@PathVariable Long eventId, @AuthenticationPrincipal CurrentUser user) {
+        return service.current(eventId, user);
+    }
+
     @PutMapping
     SetCodeResponse set(@PathVariable Long eventId, @RequestBody SetCodeRequest req, @AuthenticationPrincipal CurrentUser user) {
         return service.setCode(eventId, req.code(), req.confirm(), user);

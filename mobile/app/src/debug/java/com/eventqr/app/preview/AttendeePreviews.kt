@@ -85,7 +85,7 @@ fun PausedPreview() = PreviewTheme {
 @ScreenPreview
 @Composable
 fun CertificatePreview() = PreviewTheme {
-    CertificateScreen(remember { CertificateViewModel(ok(D.certificate)).apply { certificate.set(D.certificate) } }, onBack = {})
+    CertificateScreen(remember { CertificateViewModel(ok(D.certificates)).apply { certificate.set(D.certificates) } }, onBack = {})
 }
 
 @ScreenPreview
