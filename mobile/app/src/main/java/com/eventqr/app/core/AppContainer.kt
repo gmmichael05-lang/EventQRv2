@@ -18,7 +18,8 @@ class AppContainer(baseUrl: String, storage: SessionStorage) {
 
     private val http = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
-        .readTimeout(30, TimeUnit.SECONDS)
+        // A sleeping free-tier server takes a minute or more to answer its first request.
+        .readTimeout(120, TimeUnit.SECONDS)
         .addInterceptor(AuthInterceptor(session))
         .build()
 
