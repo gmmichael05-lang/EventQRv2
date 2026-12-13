@@ -17,3 +17,8 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      # Uploaded files go to Supabase Storage; without these two they are lost on every restart.
+      - key: SUPABASE_URL
+        value: https://jwcxzrbrhwlpkqjnsoha.supabase.co
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
