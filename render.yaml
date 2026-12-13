@@ -1,0 +1,19 @@
+# Render Blueprint: New > Blueprint, pick this repository, then type the three database values.
+services:
+  - type: web
+    name: eventqr-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    # Paths are from the repository root.
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
