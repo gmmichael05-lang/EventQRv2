@@ -8,6 +8,11 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+// Names the built files after the project (EventQRv2-debug.apk) instead of the module folder.
+base {
+    archivesName.set("EventQRv2")
+}
+
 val local = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
@@ -113,7 +118,6 @@ dependencies {
     implementation(libs.zxing.core)
     debugImplementation(libs.compose.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
-
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.okhttp.mockwebserver)
