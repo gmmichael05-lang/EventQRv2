@@ -1,7 +1,7 @@
 # Render Blueprint: New > Blueprint, pick this repository, then type the three database values.
 services:
   - type: web
-    name: eventqr-backend
+    name: EventQRv2
     runtime: docker
     plan: free
     region: singapore
